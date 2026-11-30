@@ -13,17 +13,17 @@ const programs = [
   {
     icon: 'city',
     title: '수도권 강습',
-    lines: ['제주와 동일한', '프리다이빙', '교육 및 개인 코칭'],
+    lines: ['제주와 동일한', '교육 및 개인 코칭'],
   },
   {
     icon: 'wave',
     title: '제주 강습',
-    lines: ['자격증 레벨 교육', '및 수영장/바다 트레이닝'],
+    lines: ['자격증 레벨 교육', '수영장/바다 트레이닝'],
   },
   {
     icon: 'plane',
-    title: '해외 투어',
-    lines: ['해외 프리다이빙 투어', '펀다이빙 및', '스페셜 트립'],
+    title: '해외 프리다이빙 투어',
+    lines: ['펀다이빙 및', '스페셜 코칭 트립'],
   },
 ] as const;
 
@@ -142,7 +142,7 @@ export function WinterSeasonPopup() {
   if (!visible) return null;
 
   const inquiryClassName =
-    'mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold tracking-[-0.01em] text-[#071624] transition hover:bg-[#F4FBFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071624] sm:mx-auto sm:mt-4 sm:max-w-sm sm:min-h-12 sm:text-base';
+    'mx-auto mt-3 flex min-h-11 w-full max-w-sm items-center justify-center rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold tracking-[-0.01em] text-[#071624] transition hover:bg-[#F4FBFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071624] sm:mt-4 sm:min-h-12 sm:text-base';
 
   return createPortal(
     <div
@@ -184,7 +184,7 @@ export function WinterSeasonPopup() {
           <div className="relative z-10 pr-12">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-xs sm:tracking-[0.24em]">
               MIMIDIVE
-              <span className="mt-0.5 block tracking-[0.14em] text-[#D7EEF6] sm:tracking-[0.2em]">Freediving School</span>
+              <span className="mt-0.5 block tracking-[0.14em] text-[#D7EEF6] sm:tracking-[0.2em]">Freediving center</span>
             </p>
             <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7EEF6] sm:mt-4 sm:text-xs sm:tracking-[0.28em]">
               Winter Season
