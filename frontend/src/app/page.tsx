@@ -23,6 +23,7 @@ import {
   homeTruthCopy,
 } from '@/lib/responsiveCopy';
 import { imageAlt, marketingImages, oceanImages } from '@/lib/marketing-images';
+import { WinterSeasonPopup } from '@/components/marketing/WinterSeasonPopup';
 
 const softEase = [0.16, 1, 0.3, 1] as const;
 const slowReveal: Transition = { duration: 0.9, ease: softEase };
@@ -137,6 +138,7 @@ export default function HomePage() {
 
   return (
     <>
+      <WinterSeasonPopup />
       <section className="relative flex min-h-svh items-center justify-center overflow-hidden bg-[#FAFAF8] px-5 text-center sm:px-6">
         <motion.div
           className="pointer-events-none absolute inset-0"

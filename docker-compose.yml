@@ -6,12 +6,14 @@ services:
     ports:
       - "3307:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: freediving
       MYSQL_USER: freediving
       MYSQL_PASSWORD: freediving123
     volumes:
       - mysql_data:/var/lib/mysql
+    tmpfs:
+      - /var/run/mysqld
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -20,3 +22,5 @@ services:
 
 volumes:
   mysql_data:
+    external: true
+    name: 0c1c807ff8b63ca9a6432c7edc018aa4ec9e01942e117dbec730b7a01b8b303c
