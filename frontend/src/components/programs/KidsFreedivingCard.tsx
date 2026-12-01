@@ -101,11 +101,8 @@ export function KidsFreedivingCard() {
               {kidsFreediving.title}
             </h3>
           </div>
-          <p className="mt-1.5 text-sm tracking-[0.08em] text-gray-500 md:text-base">
-            {kidsFreediving.english}
-          </p>
-          <p className="mt-1 text-sm leading-6 text-gray-600 [word-break:keep-all]">
-            1:1 150,000원부터 · 2인 100,000원부터
+          <p className="mt-1.5 text-sm leading-6 text-gray-600 [word-break:keep-all] md:text-base md:leading-7">
+            만 4세 이상 어린이를 위한 생존수영 프리다이빙 체험, 교육 프로그램
           </p>
         </div>
 

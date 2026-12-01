@@ -555,9 +555,11 @@ export function ProgramCoursesAccordion({ sectionId, expandedId, onToggle, chrom
                     {course.badge && (
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] sm:text-xs ${
-                          isFeatured
-                            ? 'bg-[#E8C9A0]/55 text-[#1A1A1A]'
-                            : 'bg-sky-50 text-sky-700'
+                          course.badge === '프로'
+                            ? 'bg-[#123044] text-[#FAFAF8]'
+                            : isFeatured
+                              ? 'bg-[#E8C9A0]/55 text-[#1A1A1A]'
+                              : 'bg-sky-50 text-sky-700'
                         }`}
                       >
                         <svg

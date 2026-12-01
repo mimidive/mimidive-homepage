@@ -71,6 +71,10 @@ function resolveHashTarget(hash: string): { sectionId: string; expandId?: string
     }
   }
 
+  if (hash === 'programs-special') {
+    return { sectionId: 'programs-experience', expandId: 'membership' };
+  }
+
   if (isAccordionSectionId(hash) || hash === 'programs-recommended') {
     return { sectionId: hash };
   }

@@ -294,9 +294,8 @@ export const programNavItems = [
   { id: 'programs-recommended', label: '추천 코스', shortLabel: '추천 코스' },
   { id: 'programs-cert', label: '자격증 코스', shortLabel: '자격증' },
   { id: 'programs-advanced', label: '심화 코스', shortLabel: '심화' },
-  { id: 'programs-experience', label: '체험 스페셜', shortLabel: '체험 스페셜' },
-  { id: 'programs-special', label: '제주패키지', shortLabel: '제주패키지' },
-  { id: 'programs-kids', label: '키즈 프리다이빙', shortLabel: '키즈' },
+  { id: 'programs-experience', label: '체험, 펀 스페셜', shortLabel: '체험, 펀 스페셜' },
+  { id: 'programs-kids', label: '어린이', shortLabel: '어린이' },
 ] as const;
 
 export type ProgramNavId = (typeof programNavItems)[number]['id'];
@@ -316,15 +315,9 @@ export const programSections = [
   },
   {
     id: 'programs-experience' as const,
-    title: '체험 스페셜',
-    subtitle: '펀다이빙, 체험다이빙, 제주한달살기',
-    slugs: ['fun', 'intro-dive', 'long-stay-package'] as const,
-  },
-  {
-    id: 'programs-special' as const,
-    title: '제주패키지',
-    subtitle: '제주에 거주하며 꾸준히 트레이닝을 이어가는 정기 회원 프로그램',
-    slugs: ['membership'] as const,
+    title: '체험, 펀 스페셜',
+    subtitle: '펀다이빙, 체험다이빙, 제주한달살기, 제주패키지',
+    slugs: ['fun', 'intro-dive', 'long-stay-package', 'membership'] as const,
   },
   {
     id: 'programs-kids' as const,
@@ -1414,7 +1407,7 @@ export const advancedCourseShared = {
   ] as const,
 };
 
-export const experienceCourseOrder = ['fun', 'intro-dive', 'long-stay-package'] as const;
+export const experienceCourseOrder = ['fun', 'intro-dive', 'long-stay-package', 'membership'] as const;
 export type ExperienceCourseId = (typeof experienceCourseOrder)[number];
 
 export const experienceCourseLandings: Record<ExperienceCourseId, ProgramCourseLanding> = {
@@ -1499,6 +1492,30 @@ export const experienceCourseLandings: Record<ExperienceCourseId, ProgramCourseL
     href: '/courses/special/long-stay-package',
     bookingLabel: '패키지 문의',
   },
+  membership: {
+    id: 'membership',
+    title: '제주패키지',
+    badge: '정기 회원',
+    duration: '월·분기 단위',
+    price: '별도 문의',
+    lead: '제주에 거주하시면서 꾸준히 프리다이빙 트레이닝을 받으시는 정기 회원 프로그램입니다.',
+    blocks: [
+      {
+        label: '상담',
+        body: '회원권 유형 · 목표 · 플랜 제안',
+      },
+      {
+        label: '정기 세션',
+        body: '월별 목표 · 정기 트레이닝 · 컨디션관리 & 피드백 제공',
+      },
+      {
+        label: '회원 혜택',
+        body: '우선 예약 · 다이빙 장비 할인구매',
+      },
+    ],
+    href: '/courses/special/membership',
+    bookingLabel: '회원권 문의',
+  },
 };
 
 export const experienceCourseShared = {
@@ -1526,35 +1543,10 @@ export const experienceCourseShared = {
   ] as const,
 };
 
-export const specialCourseOrder = ['membership'] as const;
+export const specialCourseOrder = [] as const;
 export type SpecialCourseId = (typeof specialCourseOrder)[number];
 
-export const specialCourseLandings: Record<SpecialCourseId, ProgramCourseLanding> = {
-  membership: {
-    id: 'membership',
-    title: '정기 회원권',
-    badge: '정기 회원',
-    duration: '월·분기 단위',
-    price: '별도 문의',
-    lead: '제주에 거주하시면서 꾸준히 프리다이빙 트레이닝을 받으시는 정기 회원 프로그램입니다.',
-    blocks: [
-      {
-        label: '상담',
-        body: '회원권 유형 · 목표 · 플랜 제안',
-      },
-      {
-        label: '정기 세션',
-        body: '월별 목표 · 정기 트레이닝 · 컨디션관리 & 피드백 제공',
-      },
-      {
-        label: '회원 혜택',
-        body: '우선 예약 · 다이빙 장비 할인구매',
-      },
-    ],
-    href: '/courses/special/membership',
-    bookingLabel: '회원권 문의',
-  },
-};
+export const specialCourseLandings: Record<SpecialCourseId, ProgramCourseLanding> = {};
 
 export const specialCourseShared = {
   includesTitle: '포함 사항',
