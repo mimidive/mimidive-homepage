@@ -544,6 +544,19 @@ export const funDiveTarget = {
   ],
 } as const;
 
+export type KidsFreedivingPriceRow = {
+  label: string;
+  price: string;
+  perSession?: string;
+  featured?: boolean;
+};
+
+export type KidsFreedivingPlan = {
+  title: string;
+  description: string;
+  rows: readonly KidsFreedivingPriceRow[];
+};
+
 export const kidsFreediving = {
   id: 'kids-freediving',
   title: '키즈 프리다이빙',
@@ -586,7 +599,17 @@ export const kidsFreediving = {
     { label: '수영장 입장료', price: '1회 30,000원' },
     { label: '자격증 발급비', price: '50,000원' },
   ],
-} as const;
+} as const satisfies {
+  id: string;
+  title: string;
+  english: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  topics: readonly string[];
+  plans: readonly KidsFreedivingPlan[];
+  extras: readonly { label: string; price: string }[];
+};
 
 export const programs = [
   {

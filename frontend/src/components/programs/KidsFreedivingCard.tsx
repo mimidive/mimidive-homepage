@@ -1,11 +1,7 @@
 import Link from 'next/link';
-import { kidsFreediving } from '@/lib/content';
+import { kidsFreediving, type KidsFreedivingPlan } from '@/lib/content';
 
-function PricePlan({
-  plan,
-}: {
-  plan: (typeof kidsFreediving.plans)[number];
-}) {
+function PricePlan({ plan }: { plan: KidsFreedivingPlan }) {
   return (
     <article className="overflow-hidden rounded-[1rem] border border-[#5F7C8A]/10">
       <div className="bg-[#123044] px-4 py-4 text-white md:px-5">
@@ -22,13 +18,13 @@ function PricePlan({
           >
             <div className="min-w-0">
               <p className="text-sm text-gray-700 md:text-base">{row.label}</p>
-              {'featured' in row && row.featured ? (
+              {row.featured ? (
                 <p className="mt-1 text-[11px] font-semibold tracking-[0.04em] text-[#5F7C8A]">추천</p>
               ) : null}
             </div>
             <div className="shrink-0 text-right">
               <p className="text-sm font-semibold tabular-nums text-gray-900 md:text-base">{row.price}</p>
-              {'perSession' in row && row.perSession ? (
+              {row.perSession ? (
                 <p className="mt-1 text-xs tabular-nums text-gray-500">{row.perSession}</p>
               ) : null}
             </div>
