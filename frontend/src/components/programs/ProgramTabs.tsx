@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GettingStartedPathGalleries } from '@/components/marketing/GettingStartedPaths';
+import { AdaptiveFreedivingCard } from '@/components/programs/AdaptiveFreedivingCard';
 import { KidsFreedivingCard } from '@/components/programs/KidsFreedivingCard';
 import { ProgramCoursesAccordion } from '@/components/programs/ProgramCoursesAccordion';
 import { ProgramSectionHero } from '@/components/programs/ProgramSectionHero';
@@ -313,6 +314,7 @@ export function ProgramTabs() {
                 />
               )}
               {section.id === 'programs-kids' && <KidsFreedivingCard />}
+              {section.id === 'programs-adaptive' && <AdaptiveFreedivingCard />}
             </section>
           );
         })}

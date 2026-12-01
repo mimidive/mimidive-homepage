@@ -1,5 +1,6 @@
 import { IntroDiveLevelUpsell } from '@/components/marketing/IntroDiveLevelUpsell';
-import { KidsFreedivingPrices } from '@/components/programs/KidsFreedivingCard';
+import { AdaptiveFreedivingDetail } from '@/components/programs/AdaptiveFreedivingDetail';
+import { KidsFreedivingDetail } from '@/components/programs/KidsFreedivingDetail';
 import { api } from '@/lib/api';
 import type { Course } from '@/lib/types';
 import { courseDetails, funDiveTarget, programs } from '@/lib/content';
@@ -67,6 +68,14 @@ function TargetContent({ target }: { target: string }) {
 }
 
 export async function CoursePageView({ slug, fallbackTitle }: Props) {
+  if (slug === 'kids-freediving') {
+    return <KidsFreedivingDetail />;
+  }
+
+  if (slug === 'adaptive-freediving') {
+    return <AdaptiveFreedivingDetail />;
+  }
+
   const apiCourse = await getCourse(slug);
   const staticCourse = getStaticCourse(slug);
   const course = apiCourse
@@ -120,21 +129,15 @@ export async function CoursePageView({ slug, fallbackTitle }: Props) {
             <div className="mt-8 grid gap-4 md:grid-cols-4">
               <div
                 className={`content-card rounded-[1.5rem] p-6 md:col-span-2 ${
-                  slug === 'fun' || slug === 'kids-freediving' ? 'order-3 md:col-span-4' : ''
+                  slug === 'fun' ? 'order-3 md:col-span-4' : ''
                 }`}
               >
-                {slug === 'kids-freediving' ? (
-                  <KidsFreedivingPrices />
-                ) : (
-                  <>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-                      Price
-                    </p>
-                    <p className="mt-3 text-lg font-semibold text-gray-900">{course.detail.price}</p>
-                    {'priceNote' in course.detail && course.detail.priceNote && (
-                      <p className="mt-2 text-xs leading-5 text-gray-500">{course.detail.priceNote}</p>
-                    )}
-                  </>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+                  Price
+                </p>
+                <p className="mt-3 text-lg font-semibold text-gray-900">{course.detail.price}</p>
+                {'priceNote' in course.detail && course.detail.priceNote && (
+                  <p className="mt-2 text-xs leading-5 text-gray-500">{course.detail.priceNote}</p>
                 )}
               </div>
               <div

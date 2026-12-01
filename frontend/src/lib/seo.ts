@@ -176,4 +176,5 @@ export const sitemapRoutes = [
   '/courses/special/long-stay-package',
   '/courses/special/membership',
   '/courses/kids-freediving',
+  '/courses/adaptive-freediving',
 ] as const;

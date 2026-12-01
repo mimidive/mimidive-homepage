@@ -1,72 +1,5 @@
 import Link from 'next/link';
-import { kidsFreediving, type KidsFreedivingPlan } from '@/lib/content';
-
-function PricePlan({ plan }: { plan: KidsFreedivingPlan }) {
-  return (
-    <article className="overflow-hidden rounded-[1rem] border border-[#5F7C8A]/10">
-      <div className="bg-[#123044] px-4 py-4 text-white md:px-5">
-        <h3 className="text-base font-semibold tracking-[-0.03em] md:text-lg">{plan.title}</h3>
-        <p className="mt-1 text-sm leading-6 text-[#D7EEF6] [word-break:keep-all]">{plan.description}</p>
-      </div>
-      <div>
-        {plan.rows.map((row, index) => (
-          <div
-            key={row.label}
-            className={`flex items-start justify-between gap-4 px-4 py-3.5 md:px-5 ${
-              row.featured ? 'bg-[#DCECEF]/70' : 'bg-[#FAFAF8]'
-            } ${index > 0 ? 'border-t border-[#5F7C8A]/10' : ''}`}
-          >
-            <div className="min-w-0">
-              <p className="text-sm text-gray-700 md:text-base">{row.label}</p>
-              {row.featured ? (
-                <p className="mt-1 text-[11px] font-semibold tracking-[0.04em] text-[#5F7C8A]">추천</p>
-              ) : null}
-            </div>
-            <div className="shrink-0 text-right">
-              <p className="text-sm font-semibold tabular-nums text-gray-900 md:text-base">{row.price}</p>
-              {row.perSession ? (
-                <p className="mt-1 text-xs tabular-nums text-gray-500">{row.perSession}</p>
-              ) : null}
-            </div>
-          </div>
-        ))}
-      </div>
-    </article>
-  );
-}
-
-export function KidsFreedivingPrices() {
-  return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">Price</p>
-      <p className="mt-3 text-sm leading-6 text-gray-600 [word-break:keep-all] md:text-base md:leading-7">
-        표시 금액은 현금가입니다. 회당 50분이며, 수영장 입장료는 별도입니다.
-      </p>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        {kidsFreediving.plans.map((plan) => (
-          <PricePlan key={plan.title} plan={plan} />
-        ))}
-      </div>
-      <div className="mt-4 overflow-hidden rounded-[1rem] border border-[#5F7C8A]/10">
-        <p className="bg-[#FAFAF8] px-4 py-3 text-sm font-semibold text-gray-900 md:px-5">별도 비용</p>
-        {kidsFreediving.extras.map((extra) => (
-          <div
-            key={extra.label}
-            className="flex items-center justify-between gap-4 border-t border-[#5F7C8A]/10 bg-white px-4 py-3.5 md:px-5"
-          >
-            <span className="text-sm text-gray-600 md:text-base">{extra.label}</span>
-            <span className="shrink-0 text-sm font-semibold tabular-nums text-gray-900 md:text-base">
-              {extra.price}
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="mt-3 text-sm leading-6 text-gray-500 [word-break:keep-all]">
-        개인 준비물은 수영복, 수모, 수건, 샤워용품입니다.
-      </p>
-    </div>
-  );
-}
+import { kidsFreediving } from '@/lib/content';
 
 export function KidsFreedivingCard() {
   return (
@@ -79,7 +12,7 @@ export function KidsFreedivingCard() {
         <img
           src={kidsFreediving.image}
           alt={kidsFreediving.imageAlt}
-          className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover object-[center_40%] transition duration-700 group-hover:scale-[1.02]"
         />
       </div>
 

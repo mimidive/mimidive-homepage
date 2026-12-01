@@ -1,3 +1,4 @@
+import { adaptiveFreediving } from '@/lib/adaptive-freediving';
 import { marketingImages } from '@/lib/marketing-images';
 
 export const BRAND = {
@@ -296,6 +297,7 @@ export const programNavItems = [
   { id: 'programs-advanced', label: '심화 코스', shortLabel: '심화' },
   { id: 'programs-experience', label: '체험, 펀 스페셜', shortLabel: '체험, 펀 스페셜' },
   { id: 'programs-kids', label: '어린이', shortLabel: '어린이' },
+  { id: 'programs-adaptive', label: '장애인 맞춤형 수중활동 교육', shortLabel: '장애인 수중활동' },
 ] as const;
 
 export type ProgramNavId = (typeof programNavItems)[number]['id'];
@@ -316,14 +318,20 @@ export const programSections = [
   {
     id: 'programs-experience' as const,
     title: '체험, 펀 스페셜',
-    subtitle: '펀다이빙, 체험다이빙, 제주한달살기, 제주패키지',
+    subtitle: '펀다이빙, 체험다이빙, 제주한달살기, 횟수권 트레이닝',
     slugs: ['fun', 'intro-dive', 'long-stay-package', 'membership'] as const,
   },
   {
     id: 'programs-kids' as const,
     title: '키즈 프리다이빙',
-    subtitle: '물과 호흡, 바다를 천천히 만나는 어린이 프리다이빙입니다.',
+    subtitle: '생존수영을 배우고, 물놀이와 수중 체험을 합니다.',
     slugs: ['kids-freediving'] as const,
+  },
+  {
+    id: 'programs-adaptive' as const,
+    title: '장애인 맞춤형 수중활동 교육',
+    subtitle: '사전 상담 후 물 적응, 생존수영, 프리다이빙을 개인에게 맞게 구성합니다.',
+    slugs: ['adaptive-freediving'] as const,
   },
 ] as const;
 
@@ -553,6 +561,7 @@ export type KidsFreedivingPriceRow = {
 
 export type KidsFreedivingPlan = {
   title: string;
+  english?: string;
   description: string;
   rows: readonly KidsFreedivingPriceRow[];
 };
@@ -562,42 +571,170 @@ export const kidsFreediving = {
   title: '키즈 프리다이빙',
   english: 'KIDS FREEDIVING',
   href: '/courses/kids-freediving',
-  image: '/kids-freediving-hero.jpg',
-  imageAlt: '햇살이 비치는 얕은 바다와 물고기',
+  image: '/kids-card.jpg',
+  imageAlt: '수영장에서 강사가 어린이의 마스크를 맞춰 주는 키즈 수업',
+  heroImage: '/kids-play.jpg',
+  heroImageAlt: '강사와 함께 물속에서 장난감 물고기를 향해 손을 뻗는 어린이',
   topics: [
-    '물과 친해지기',
-    '호흡과 신체 이해',
-    '수중 적응 및 기초 프리다이빙 체험',
-    '안전한 물놀이 및 해양안전 교육',
-    '바다와 해양환경 교육',
+    '물과 친해지고 숨을 고르기',
+    '생존수영으로 물에 떠 있기',
+    '마스크와 스노클로 물놀이하기',
+    '얕은 물에서 수중 체험 놀이하기',
+  ],
+  sessions: [
+    {
+      step: 'STEP 01',
+      title: '1회차',
+      subtitle: '물에 적응하기',
+      english: 'WATER ADAPTATION',
+      summary: '처음 물을 접하는 아이들이 편안하게 수중 환경에 적응하는 단계입니다.',
+      image: '/kids-step1.jpg',
+      imageAlt: '마스크와 핀을 착용하고 물속에서 웃으며 헤엄치는 어린이',
+      goal: '물에 대한 두려움을 줄이고 장비 사용과 수면 활동에 익숙해지기.',
+      items: [
+        {
+          title: '물에 적응하기',
+          details: [
+            '얼굴과 몸을 차분히 익히기',
+            '물속에서 호흡을 조절하기',
+            '눈을 뜨고 물속 환경 보기',
+            '힘을 빼고 떠 있는 감각 익히기',
+          ],
+        },
+        {
+          title: '장비 착용하기',
+          details: ['마스크 스트랩 맞추기', '핀을 안전하게 신고 벗기'],
+        },
+        {
+          title: '스노클링 적응',
+          details: ['수면에서 이동하기', '입으로 호흡하기', '방향을 바꾸고 멈추기'],
+        },
+      ],
+    },
+    {
+      step: 'STEP 02',
+      title: '2회차',
+      subtitle: '생존수영과 기초 잠영',
+      english: 'WATER SAFETY & BASIC UNDERWATER MOVEMENT',
+      summary: '물속에서 자신의 신체를 이해하고 기본적인 안전 활동을 익히는 단계입니다.',
+      image: '/kids-swim.jpg',
+      imageAlt: '강사가 곁에서 함께하며 마스크를 쓰고 헤엄치는 어린이',
+      goal: '물속에서 안전하게 움직이는 방법과 자신의 신체 움직임 이해하기.',
+      note: '1~5m 수심 활동은 아이의 연령, 수영 능력, 수중 적응도 및 현장 안전 조건을 먼저 평가한 후 강사의 직접 감독과 적절한 안전 체계가 확보되는 경우에만 개별적으로 진행합니다. 깊이 도달 자체를 교육 목표로 삼지 않습니다.',
+      items: [
+        {
+          title: '생존수영',
+          details: ['물 위에서 쉬고 뜨기', '힘을 아끼며 이동하기', '구조 요청하기'],
+        },
+        {
+          title: '얕은 구간 잠영',
+          details: [
+            '안전하게 관리되는 수중 환경에서 기초 잠영 경험하기',
+            '바닥을 밀고 떠오르는 움직임 이해하기',
+            '진행 방향 확인하기',
+            '수면으로 천천히 올라오는 움직임 익히기',
+          ],
+        },
+      ],
+    },
+    {
+      step: 'STEP 03',
+      title: '3회차 이후',
+      subtitle: '수중 적응 및 프리다이빙 기초',
+      english: 'UNDERWATER ADAPTATION',
+      summary: '기초적인 수중 환경에 익숙해진 아이들을 대상으로 개인의 적응 수준에 맞춰 진행하는 단계입니다.',
+      image: '/kids-step3.jpg',
+      imageAlt: '풀사이드에서 강사가 어린이의 핀을 채워 주는 모습',
+      goal: '수압과 귀 압력의 개념을 이해하고 수중 환경에 대한 적응력 높이기.',
+      note: '이퀄라이징은 무리하게 압력을 가하지 않고 강사의 지도 아래 개념을 익히는 수준으로 진행합니다. 귀 통증이나 불편함이 있으면 즉시 중단합니다.',
+      items: [
+        {
+          title: '수중 이동 및 방향 이해',
+          details: [
+            '강사의 신호에 맞춰 이동하기',
+            '수면에서 입 호흡을 유지하기',
+            '수중에서 방향과 움직임 이해하기',
+            '자신의 상태를 강사에게 표현하기',
+          ],
+        },
+        {
+          title: '이퀄라이징 맛보기',
+          details: [
+            '선 자세에서 수압을 느껴보기',
+            '손으로 코를 잡아보며 귀 압력 조절의 개념 이해하기',
+            '귀의 불편함과 압력 변화 알아보기',
+          ],
+        },
+      ],
+    },
   ],
   plans: [
     {
       title: '1:1 개인 수업',
-      description: '아이에게 집중하는 맞춤형 수업',
+      english: '1:1 PRIVATE CLASS',
+      description: '아이 단독으로 진행하는 맞춤형 소규모 수업입니다.',
       rows: [
         { label: '월 1회', price: '150,000원', perSession: '회당 150,000원' },
         { label: '월 2회', price: '280,000원', perSession: '회당 140,000원' },
         { label: '월 3회', price: '390,000원', perSession: '회당 130,000원' },
         { label: '월 4회', price: '480,000원', perSession: '회당 120,000원', featured: true },
-        { label: '월 5회 이상', price: '회당 100,000원 추가' },
+        { label: '월 5회 이상', price: '회당 120,000원', perSession: '120,000원' },
       ],
     },
     {
       title: '2인 그룹 수업',
+      english: '2 PERSON CLASS',
       description: '친구 또는 형제자매와 함께하는 수업',
       rows: [
-        { label: '월 1회', price: '100,000원', perSession: '회당 100,000원' },
-        { label: '월 2회', price: '190,000원', perSession: '회당 95,000원' },
-        { label: '월 3회', price: '270,000원', perSession: '회당 90,000원' },
-        { label: '월 4회', price: '330,000원', perSession: '회당 82,500원', featured: true },
-        { label: '월 5회 이상', price: '회당 80,000원 추가' },
+        { label: '월 1회', price: '200,000원', perSession: '인당 100,000원' },
+        { label: '월 2회', price: '380,000원', perSession: '인당 95,000원' },
+        { label: '월 3회', price: '540,000원', perSession: '인당 90,000원' },
+        { label: '월 4회', price: '680,000원', perSession: '인당 85,000원', featured: true },
+        { label: '월 5회 이상', price: '회당 160,000원', perSession: '인당 80,000원' },
       ],
     },
   ],
   extras: [
-    { label: '수영장 입장료', price: '1회 30,000원' },
-    { label: '자격증 발급비', price: '50,000원' },
+    { label: '수영장 입장료' },
+    { label: '자격증 발급비' },
+    { label: '슈트·핀 장비 렌탈비' },
+  ],
+  faqs: [
+    {
+      question: '아이가 수영을 못해도 괜찮은가요?',
+      answer:
+        '생존 수영을 바탕으로, 장비 없이 물에 적응하는 교육부터 진행합니다. 소규모 수업과 강사 전담 케어로 안전하게 수업합니다.',
+    },
+    {
+      question: '몇 세부터 수업할 수 있나요?',
+      answer: '만 4세 이상 어린이부터 수업할 수 있습니다.',
+    },
+    {
+      question: '부모도 함께 들어갈 수 있나요?',
+      answer:
+        '키즈 클래스는 아이 단독으로 진행합니다. 만약 부모님도 함께 수업을 받고 싶으시면 패밀리 과정으로 참여할 수 있습니다.',
+    },
+    {
+      question: '샤워는 어떻게 하나요?',
+      answer:
+        '수업 장소와 아이 성별에 따라 다릅니다. 여아는 여강사가 샤워를 도울 수 있고, 남아는 아빠가 함께할 수 있을 때 가능합니다.',
+    },
+    {
+      question: '원하는 일정에 진행할 수 있나요?',
+      answer:
+        '스케줄 상담 조율 후 가능합니다. 회차마다 원하는 일정으로 조율할 수 있고, 희망하는 요일에 매주 고정으로 진행할 수도 있습니다.',
+    },
+    {
+      question: '수업 시간은 얼마나 되나요?',
+      answer:
+        '준비시간 1시간 30분 ~ 2시간, 수업시간 1시간 30분 ~ 2시간입니다. 아이의 컨디션과 집중력에 따라 수업 시간이 정해집니다.',
+    },
+    
+    {
+      question: '준비물은 무엇인가요?',
+      answer:
+        '수영복(레시가드,슈트 등 수영장 온도에 따라 공지), 오리발, 수모, 수건, 샤워용품을 준비해 주세요. 수영장 입장료, 슈트·핀 장비 렌탈비, 자격증 발급비는 별도입니다.',
+    },
   ],
 } as const satisfies {
   id: string;
@@ -606,9 +743,24 @@ export const kidsFreediving = {
   href: string;
   image: string;
   imageAlt: string;
+  heroImage: string;
+  heroImageAlt: string;
   topics: readonly string[];
+  sessions: readonly {
+    step: string;
+    title: string;
+    subtitle: string;
+    english: string;
+    summary: string;
+    image: string;
+    imageAlt: string;
+    goal: string;
+    note?: string;
+    items: readonly { title: string; details: readonly string[] }[];
+  }[];
   plans: readonly KidsFreedivingPlan[];
-  extras: readonly { label: string; price: string }[];
+  extras: readonly { label: string; price?: string }[];
+  faqs: readonly { question: string; answer: string }[];
 };
 
 export const programs = [
@@ -667,7 +819,7 @@ export const programs = [
     category: 'training' as const,
     title: '노핀 코스',
     summary:
-      '핀 없이 진행하는 노핀 특화 과정.',
+      '핀 없이 진행하는 입문 노핀 과정.',
     href: '/courses/training/nofin',
     badge: '노핀 집중',
     price: '450,000원 (2인이상)',
@@ -720,7 +872,7 @@ export const programs = [
     category: 'special' as const,
     title: '제주한달살기',
     summary:
-      '제주에 길게 여행 오시는 분들을 위한 패키지 프로그램. 트레이닝과 숙식을 함께 구성합니다.',
+      '제주 여행 오시는 분들을 위한 패키지 프로그램. 트레이닝과 숙식을 함께 구성합니다.',
     href: '/courses/special/long-stay-package',
     badge: '트레이닝+숙식',
     price: '별도 문의',
@@ -739,11 +891,20 @@ export const programs = [
     slug: 'kids-freediving',
     category: 'intro' as const,
     title: '키즈 프리다이빙',
-    summary: '어린이가 물, 호흡, 바다를 천천히 만나는 기초 프리다이빙.',
+    summary: '만 4세 이상 어린이를 위한 생존 수영 기반 프리다이빙입니다.',
     href: '/courses/kids-freediving',
     badge: 'Kids',
     price: '1:1 150,000원부터',
-    priceNote: '2인 100,000원부터',
+    priceNote: '현금가 · 수영장 입장료 별도',
+  },
+  {
+    slug: 'adaptive-freediving',
+    category: 'special' as const,
+    title: '장애인 맞춤형 수중활동 교육',
+    summary: '사전 상담 후 물 적응, 생존수영, 프리다이빙을 개인에게 맞게 구성하는 교육입니다.',
+    href: '/courses/adaptive-freediving',
+    badge: 'Adaptive',
+    price: '별도 상담',
   },
 ] as const;
 
@@ -888,7 +1049,7 @@ export const courseDetails = {
     includes: ['온라인 피드백', '개인 훈련 과제', '후속 점검'],
   },
   'long-stay-package': {
-    title: '제주한달살기',
+    title: '제주 여행 / 제주 살기 패키지',
     level: 'Special',
     price: '별도 문의',
     duration: '상담 후 확정',
@@ -917,19 +1078,30 @@ export const courseDetails = {
     title: '키즈 프리다이빙',
     level: 'Kids Freediving',
     price: '1:1 150,000원부터',
-    priceNote: '2인 100,000원부터 · 현금가 · 수영장 입장료 별도',
-    duration: '회당 50분',
+    priceNote: '현금가 · 수영장 입장료 별도',
+    duration: '1시간 30분~2시간',
     target: `만 4세 이상 어린이
-1:1 맞춤 수업 또는 2인 그룹 수업`,
+수영을 못해도 시작할 수 있는 아이
+아이 단독으로 진행하는 소규모 수업`,
     description:
-      '어린이가 물과 편안하게 만나고, 호흡과 몸을 이해한 뒤, 얕은 물에서 기초 프리다이빙을 체험하는 과정입니다. 안전한 물놀이와 해양안전, 바다와 해양환경까지 함께 다룹니다.',
+      '만 4세 이상 어린이가 생존수영을 배우고, 물놀이와 수중 체험을 하는 수업입니다. 강사가 1:1로 아이를 전담합니다.',
     curriculum: [...kidsFreediving.topics],
     includes: [
-      '아이의 집중력과 컨디션에 맞춘 진행',
-      '스노클·마스크 대여 가능',
-      '4회 이상 수강 시 자격증 발급 가능 (발급비 별도)',
-      '수업 시간과 일정은 협의 가능',
+      '아이의 컨디션과 집중력에 맞춘 진행',
+      '마스크·스노클 대여',
+      '강사와 일정 조율, 주말 레슨 가능',
     ],
+  },
+  'adaptive-freediving': {
+    title: adaptiveFreediving.title,
+    level: 'Adaptive Aquatic Program',
+    price: '프로그램 구성에 따라 별도 상담',
+    duration: '상담 후 협의',
+    target: '수중활동을 경험하고 싶은 장애인',
+    description:
+      '장애 유형에 한정하지 않고, 사전 상담을 통해 물 적응, 생존수영, 프리다이빙, 호흡과 이완을 개인에게 맞게 구성하는 교육입니다. 비용은 프로그램 구성에 따라 상담합니다.',
+    curriculum: [...adaptiveFreediving.areas.map((area) => area.title)],
+    includes: ['사전 상담 후 개인별 구성', '스포츠강좌이용권 결제 가능', '상담 후 일정 협의'],
   },
 } as const;
 
@@ -1517,7 +1689,7 @@ export const experienceCourseLandings: Record<ExperienceCourseId, ProgramCourseL
   },
   membership: {
     id: 'membership',
-    title: '제주패키지',
+    title: '횟수권 트레이닝',
     badge: '정기 회원',
     duration: '월·분기 단위',
     price: '별도 문의',
