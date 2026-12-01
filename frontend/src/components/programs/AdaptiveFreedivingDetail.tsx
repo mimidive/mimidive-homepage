@@ -82,7 +82,7 @@ export function AdaptiveFreedivingDetail() {
             <img
               src={adaptiveFreediving.heroImage}
               alt={adaptiveFreediving.heroImageAlt}
-              className="aspect-[25/11] w-full object-cover object-center"
+              className="h-auto w-full"
             />
           </div>
         </div>
@@ -121,7 +121,7 @@ export function AdaptiveFreedivingDetail() {
                   <img
                     src={area.image}
                     alt={'imageAlt' in area ? area.imageAlt : ''}
-                    className="h-auto w-full"
+                    className="aspect-[25/11] w-full object-cover object-[center_24%]"
                   />
                 ) : null}
                 <div className="p-6">
