@@ -294,8 +294,9 @@ export const programNavItems = [
   { id: 'programs-recommended', label: '추천 코스', shortLabel: '추천 코스' },
   { id: 'programs-cert', label: '자격증 코스', shortLabel: '자격증' },
   { id: 'programs-advanced', label: '심화 코스', shortLabel: '심화' },
-  { id: 'programs-experience', label: '체험·펀다이빙', shortLabel: '체험·펀다이빙' },
-  { id: 'programs-special', label: '스페셜 코스', shortLabel: '스페셜' },
+  { id: 'programs-experience', label: '체험 스페셜', shortLabel: '체험 스페셜' },
+  { id: 'programs-special', label: '제주패키지', shortLabel: '제주패키지' },
+  { id: 'programs-kids', label: '키즈 프리다이빙', shortLabel: '키즈' },
 ] as const;
 
 export type ProgramNavId = (typeof programNavItems)[number]['id'];
@@ -315,15 +316,21 @@ export const programSections = [
   },
   {
     id: 'programs-experience' as const,
-    title: '체험·펀다이빙',
-    subtitle: '가볍게 체험하거나, 자격 보유 후 제주 바다를 즐기는 세션',
-    slugs: ['intro-dive', 'fun'] as const,
+    title: '체험 스페셜',
+    subtitle: '펀다이빙, 체험다이빙, 제주한달살기',
+    slugs: ['fun', 'intro-dive', 'long-stay-package'] as const,
   },
   {
     id: 'programs-special' as const,
-    title: '스페셜 코스',
-    subtitle: '제주살기 패키지와 정기 회원권 — 일정과 목표에 맞춘 맞춤 프로그램',
-    slugs: ['long-stay-package', 'membership'] as const,
+    title: '제주패키지',
+    subtitle: '제주에 거주하며 꾸준히 트레이닝을 이어가는 정기 회원 프로그램',
+    slugs: ['membership'] as const,
+  },
+  {
+    id: 'programs-kids' as const,
+    title: '키즈 프리다이빙',
+    subtitle: '물과 호흡, 바다를 천천히 만나는 어린이 프리다이빙입니다.',
+    slugs: ['kids-freediving'] as const,
   },
 ] as const;
 
@@ -544,6 +551,50 @@ export const funDiveTarget = {
   ],
 } as const;
 
+export const kidsFreediving = {
+  id: 'kids-freediving',
+  title: '키즈 프리다이빙',
+  english: 'KIDS FREEDIVING',
+  href: '/courses/kids-freediving',
+  image: '/kids-freediving-hero.jpg',
+  imageAlt: '햇살이 비치는 얕은 바다와 물고기',
+  topics: [
+    '물과 친해지기',
+    '호흡과 신체 이해',
+    '수중 적응 및 기초 프리다이빙 체험',
+    '안전한 물놀이 및 해양안전 교육',
+    '바다와 해양환경 교육',
+  ],
+  plans: [
+    {
+      title: '1:1 개인 수업',
+      description: '아이에게 집중하는 맞춤형 수업',
+      rows: [
+        { label: '월 1회', price: '150,000원', perSession: '회당 150,000원' },
+        { label: '월 2회', price: '280,000원', perSession: '회당 140,000원' },
+        { label: '월 3회', price: '390,000원', perSession: '회당 130,000원' },
+        { label: '월 4회', price: '480,000원', perSession: '회당 120,000원', featured: true },
+        { label: '월 5회 이상', price: '회당 100,000원 추가' },
+      ],
+    },
+    {
+      title: '2인 그룹 수업',
+      description: '친구 또는 형제자매와 함께하는 수업',
+      rows: [
+        { label: '월 1회', price: '100,000원', perSession: '회당 100,000원' },
+        { label: '월 2회', price: '190,000원', perSession: '회당 95,000원' },
+        { label: '월 3회', price: '270,000원', perSession: '회당 90,000원' },
+        { label: '월 4회', price: '330,000원', perSession: '회당 82,500원', featured: true },
+        { label: '월 5회 이상', price: '회당 80,000원 추가' },
+      ],
+    },
+  ],
+  extras: [
+    { label: '수영장 입장료', price: '1회 30,000원' },
+    { label: '자격증 발급비', price: '50,000원' },
+  ],
+} as const;
+
 export const programs = [
   {
     slug: 'aida1',
@@ -651,7 +702,7 @@ export const programs = [
   {
     slug: 'long-stay-package',
     category: 'special' as const,
-    title: '제주살기 패키지',
+    title: '제주한달살기',
     summary:
       '제주에 길게 여행 오시는 분들을 위한 패키지 프로그램. 트레이닝과 숙식을 함께 구성합니다.',
     href: '/courses/special/long-stay-package',
@@ -667,6 +718,16 @@ export const programs = [
     href: '/courses/special/membership',
     badge: '정기 회원',
     price: '별도 문의',
+  },
+  {
+    slug: 'kids-freediving',
+    category: 'intro' as const,
+    title: '키즈 프리다이빙',
+    summary: '어린이가 물, 호흡, 바다를 천천히 만나는 기초 프리다이빙.',
+    href: '/courses/kids-freediving',
+    badge: 'Kids',
+    price: '1:1 150,000원부터',
+    priceNote: '2인 100,000원부터',
   },
 ] as const;
 
@@ -811,7 +872,7 @@ export const courseDetails = {
     includes: ['온라인 피드백', '개인 훈련 과제', '후속 점검'],
   },
   'long-stay-package': {
-    title: '제주살기 패키지',
+    title: '제주한달살기',
     level: 'Special',
     price: '별도 문의',
     duration: '상담 후 확정',
@@ -835,6 +896,24 @@ export const courseDetails = {
       '제주에 살면서 꾸준히 프리다이빙 트레이닝을 받으시는 정기 회원 프로그램입니다. 출석 빈도와 목표에 맞춰 세션을 운영합니다.',
     curriculum: ['회원권 유형 상담', '정기 세션 배정', '월별 목표 설정', '진도·컨디션 점검'],
     includes: ['정기 트레이닝 세션', '개인 훈련 방향 관리', '우선 예약 안내', '회원 전용 혜택 상담'],
+  },
+  'kids-freediving': {
+    title: '키즈 프리다이빙',
+    level: 'Kids Freediving',
+    price: '1:1 150,000원부터',
+    priceNote: '2인 100,000원부터 · 현금가 · 수영장 입장료 별도',
+    duration: '회당 50분',
+    target: `만 4세 이상 어린이
+1:1 맞춤 수업 또는 2인 그룹 수업`,
+    description:
+      '어린이가 물과 편안하게 만나고, 호흡과 몸을 이해한 뒤, 얕은 물에서 기초 프리다이빙을 체험하는 과정입니다. 안전한 물놀이와 해양안전, 바다와 해양환경까지 함께 다룹니다.',
+    curriculum: [...kidsFreediving.topics],
+    includes: [
+      '아이의 집중력과 컨디션에 맞춘 진행',
+      '스노클·마스크 대여 가능',
+      '4회 이상 수강 시 자격증 발급 가능 (발급비 별도)',
+      '수업 시간과 일정은 협의 가능',
+    ],
   },
 } as const;
 
@@ -1335,7 +1414,7 @@ export const advancedCourseShared = {
   ] as const,
 };
 
-export const experienceCourseOrder = ['intro-dive', 'fun'] as const;
+export const experienceCourseOrder = ['fun', 'intro-dive', 'long-stay-package'] as const;
 export type ExperienceCourseId = (typeof experienceCourseOrder)[number];
 
 export const experienceCourseLandings: Record<ExperienceCourseId, ProgramCourseLanding> = {
@@ -1396,6 +1475,30 @@ export const experienceCourseLandings: Record<ExperienceCourseId, ProgramCourseL
     href: '/courses/fun',
     bookingLabel: '펀다이빙 문의',
   },
+  'long-stay-package': {
+    id: 'long-stay-package',
+    title: '제주한달살기',
+    badge: '트레이닝+숙식',
+    duration: '상담 후 확정',
+    price: '별도 문의',
+    lead: '제주로 여행오시는 분들을 위한 패키지입니다. 프리다이빙 트레이닝과 숙식을 함께 구성해 교육 동선에 맞는 일정으로 진행합니다.',
+    blocks: [
+      {
+        label: '상담',
+        body: '기간일정 · 다이빙목표설정 · 맞춤 플랜',
+      },
+      {
+        label: '트레이닝',
+        body: '레벨교육 · 심화 트레이닝 · 진도 피드백',
+      },
+      {
+        label: '숙소 연계',
+        body: '단기/한달살기 · 연동 숙소 안내 · 인원/예산 상담',
+      },
+    ],
+    href: '/courses/special/long-stay-package',
+    bookingLabel: '패키지 문의',
+  },
 };
 
 export const experienceCourseShared = {
@@ -1423,34 +1526,10 @@ export const experienceCourseShared = {
   ] as const,
 };
 
-export const specialCourseOrder = ['long-stay-package', 'membership'] as const;
+export const specialCourseOrder = ['membership'] as const;
 export type SpecialCourseId = (typeof specialCourseOrder)[number];
 
 export const specialCourseLandings: Record<SpecialCourseId, ProgramCourseLanding> = {
-  'long-stay-package': {
-    id: 'long-stay-package',
-    title: '제주살기 패키지',
-    badge: '트레이닝+숙식',
-    duration: '상담 후 확정',
-    price: '별도 문의',
-    lead: '제주로 여행오시는 분들을 위한 패키지입니다. 프리다이빙 트레이닝과 숙식을 함께 구성해 교육 동선에 맞는 일정으로 진행합니다.',
-    blocks: [
-      {
-        label: '상담',
-        body: '기간일정 · 다이빙목표설정 · 맞춤 플랜',
-      },
-      {
-        label: '트레이닝',
-        body: '레벨교육 · 심화 트레이닝 · 진도 피드백',
-      },
-      {
-        label: '숙소 연계',
-        body: '단기/한달살기 · 연동 숙소 안내 · 인원/예산 상담',
-      },
-    ],
-    href: '/courses/special/long-stay-package',
-    bookingLabel: '패키지 문의',
-  },
   membership: {
     id: 'membership',
     title: '정기 회원권',

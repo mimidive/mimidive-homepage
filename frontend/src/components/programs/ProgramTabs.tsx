@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GettingStartedPathGalleries } from '@/components/marketing/GettingStartedPaths';
+import { KidsFreedivingCard } from '@/components/programs/KidsFreedivingCard';
 import { ProgramCoursesAccordion } from '@/components/programs/ProgramCoursesAccordion';
 import { ProgramSectionHero } from '@/components/programs/ProgramSectionHero';
 import {
@@ -152,7 +153,7 @@ export function ProgramTabs() {
         setExpandedSlug(hashTarget.expandId);
       }
       scrollToSection(targetId);
-      if (isAccordionSectionId(targetId) || targetId === 'programs-recommended') {
+      if (programNavItems.some((item) => item.id === targetId)) {
         setActiveNavId(targetId as ProgramNavId);
       }
     });
@@ -173,7 +174,7 @@ export function ProgramTabs() {
       const targetId = hashTarget?.sectionId ?? hash;
       requestAnimationFrame(() => {
         scrollToSection(targetId);
-        if (isAccordionSectionId(targetId) || targetId === 'programs-recommended') {
+        if (programNavItems.some((item) => item.id === targetId)) {
           setActiveNavId(targetId as ProgramNavId);
         }
       });
@@ -236,7 +237,7 @@ export function ProgramTabs() {
             ref={navRef}
             aria-label="교육 과정 구역 이동"
             style={{ top: headerOffset }}
-            className="fixed inset-x-0 z-40 overflow-hidden border-b border-[#5F7C8A]/16 bg-[#FAFAF8] py-2 sm:py-3"
+            className="fixed inset-x-0 z-40 overflow-x-auto border-b border-[#5F7C8A]/16 bg-[#FAFAF8] py-2 sm:py-3"
           >
             <div className="mx-auto flex w-full max-w-7xl items-stretch gap-0.5 px-2 sm:gap-1 sm:px-3 lg:justify-start lg:gap-2 lg:px-8">
               {programNavItems.map((item) => {
@@ -249,7 +250,7 @@ export function ProgramTabs() {
                       setActiveNavId(item.id);
                       scrollToSection(item.id);
                     }}
-                    className={`min-w-0 flex-1 basis-0 rounded-full px-1 py-1.5 text-center text-[11px] font-semibold leading-[1.15] tracking-[-0.03em] whitespace-normal transition-colors sm:py-2 lg:flex-none lg:basis-auto lg:shrink-0 lg:px-4 lg:py-2 lg:text-sm lg:leading-normal ${
+                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-center text-[11px] font-semibold leading-[1.15] tracking-[-0.03em] whitespace-nowrap transition-colors sm:px-3 sm:py-2 lg:px-4 lg:py-2 lg:text-sm lg:leading-normal ${
                       selected
                         ? 'bg-[#5F7C8A] text-[#FAFAF8]'
                         : 'border border-[#5F7C8A]/12 bg-white text-gray-500 hover:text-[#5F7C8A]'
@@ -294,7 +295,7 @@ export function ProgramTabs() {
                 >
                   {section.title}
                 </h2>
-                <p className="mt-2 text-base leading-7 text-gray-600 md:leading-8">
+                <p className="mt-2 break-keep text-base leading-7 text-gray-600 [word-break:keep-all] md:leading-8">
                   {section.subtitle}
                 </p>
               </div>
@@ -307,6 +308,7 @@ export function ProgramTabs() {
                   chromeOffset={chromeOffset}
                 />
               )}
+              {section.id === 'programs-kids' && <KidsFreedivingCard />}
             </section>
           );
         })}

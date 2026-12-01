@@ -69,6 +69,7 @@ export const imageAlt = {
   programsAdvancedHero: '인도어 수심 프리다이빙 트레이닝',
   programsExperienceHero: '제주 바다 체험·펀다이빙 수강 세션',
   programsSpecialHero: '제주 프리다이빙 스페셜 프로그램 수영장 교육',
+  programsKidsHero: '햇살이 비치는 얕은 바다와 물고기',
   accommodationHero: '미미다이브 제주 교육센터·연동 숙소 외관',
   homeHeroBg: '제주 바다 프리다이빙 수중 배경',
 } as const;
