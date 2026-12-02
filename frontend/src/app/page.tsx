@@ -11,6 +11,7 @@ import {
 import { SocialLinks } from '@/components/marketing/SocialLinks';
 import { CoverImage } from '@/components/ui/CoverImage';
 import { FluorescentHighlight } from '@/components/ui/FluorescentHighlight';
+import { HeroPen, HeroReveal, HeroScrollReplay } from '@/components/ui/HeroPen';
 import { ResponsiveText } from '@/components/ui/ResponsiveText';
 import { homeCta } from '@/lib/content';
 import {
@@ -156,25 +157,40 @@ export default function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#FAFAF8] via-[#FAFAF8]/70 to-transparent" />
         </motion.div>
 
-        <motion.div
-          className="relative z-10 mx-auto max-w-5xl pt-[calc(var(--header-h)+1.5rem)]"
-          initial={{ opacity: 0, y: 28, filter: 'blur(12px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1, ease: softEase }}
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#5F7C8A]">
+        <div className="relative z-10 mx-auto max-w-5xl pt-[calc(var(--header-h)+1.5rem)]">
+          <motion.p
+            className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#5F7C8A]"
+            initial={{ opacity: 0, y: 28, filter: 'blur(12px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 1, ease: softEase }}
+          >
             {homeHeroCopy.eyebrow}
-          </p>
-          <h1 className="mt-6 text-[clamp(2.25rem,8vw,5.5rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-[#1A1A1A] md:mt-8 md:leading-[1.05]">
-            <span className="break-keep text-pretty [word-break:keep-all] [overflow-wrap:normal] md:hidden">
-              <span className="text-[#5F7C8A]">대한민국 국가대표</span>와
+          </motion.p>
+          <HeroScrollReplay />
+          <h1
+            data-hero-title
+            className="mt-6 text-[clamp(2.25rem,8vw,5.5rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-[#1A1A1A] md:mt-8 md:leading-[1.05]"
+          >
+            <HeroReveal className="inline-block max-w-full md:hidden">
+              <HeroPen>
+                <span className="text-[#5F7C8A]">대한민국 국가대표</span>
+              </HeroPen>
+              와
               <br />
               함께하는 프리다이빙
-            </span>
-            <span className="hidden break-keep text-pretty [word-break:keep-all] [overflow-wrap:normal] md:inline">
-              <span className="text-[#5F7C8A]">대한민국 국가대표</span>와 함께하는 프리다이빙
-            </span>
+            </HeroReveal>
+            <HeroReveal className="hidden max-w-full md:inline-block">
+              <HeroPen>
+                <span className="text-[#5F7C8A]">대한민국 국가대표</span>
+              </HeroPen>
+              와 함께하는 프리다이빙
+            </HeroReveal>
           </h1>
+          <motion.div
+            initial={{ opacity: 0, y: 28, filter: 'blur(12px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 1, ease: softEase }}
+          >
           <p className="mx-auto mt-8 max-w-xl font-serif text-[clamp(1.2rem,3.2vw,2rem)] font-semibold leading-snug tracking-[-0.03em] md:mt-12 md:max-w-3xl md:leading-tight">
             <span className="box-decoration-clone bg-white/30 px-2.5 py-1 text-[#1A1A1A] [box-decoration-break:clone]">
               <ResponsiveText copy={homeHeroCopy.lead} />
@@ -192,7 +208,8 @@ export default function HomePage() {
               <ResponsiveText copy={homeCtaCopy.programsEntry} />
             </Link>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div
           className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#5F7C8A]"

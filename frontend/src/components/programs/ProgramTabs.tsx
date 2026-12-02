@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { GettingStartedPathGalleries } from '@/components/marketing/GettingStartedPaths';
+import { ProgramsSubnav } from '@/components/programs/ProgramsSubnav';
 import { AdaptiveFreedivingCard } from '@/components/programs/AdaptiveFreedivingCard';
 import { KidsFreedivingCard } from '@/components/programs/KidsFreedivingCard';
 import { ProgramCoursesAccordion } from '@/components/programs/ProgramCoursesAccordion';
@@ -235,41 +235,20 @@ export function ProgramTabs() {
 
   return (
     <div className="relative" style={{ paddingTop: chromeOffset }}>
-      {mounted &&
-        createPortal(
-          <nav
-            id="programs-subnav"
-            ref={navRef}
-            aria-label="교육 과정 구역 이동"
-            style={{ top: headerOffset }}
-            className="fixed inset-x-0 z-40 overflow-x-auto border-b border-[#5F7C8A]/16 bg-[#FAFAF8] py-2 sm:py-3"
-          >
-            <div className="mx-auto flex w-full max-w-7xl items-stretch gap-0.5 px-2 sm:gap-1 sm:px-3 lg:justify-start lg:gap-2 lg:px-8">
-              {programNavItems.map((item) => {
-                const selected = activeNavId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveNavId(item.id);
-                      scrollToSection(item.id);
-                    }}
-                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-center text-[11px] font-semibold leading-[1.15] tracking-[-0.03em] whitespace-nowrap transition-colors sm:px-3 sm:py-2 lg:px-4 lg:py-2 lg:text-sm lg:leading-normal ${
-                      selected
-                        ? 'bg-[#5F7C8A] text-[#FAFAF8]'
-                        : 'border border-[#5F7C8A]/12 bg-white text-gray-500 hover:text-[#5F7C8A]'
-                    }`}
-                  >
-                    <span className="lg:hidden">{item.shortLabel}</span>
-                    <span className="hidden lg:inline">{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </nav>,
-          document.body,
-        )}
+      {mounted && (
+        <ProgramsSubnav
+          activeId={activeNavId}
+          navRef={navRef}
+          onMetrics={({ headerOffset: nextHeader, navHeight: nextNav }) => {
+            setHeaderOffset(nextHeader);
+            setNavHeight(nextNav);
+          }}
+          onSelect={(id) => {
+            setActiveNavId(id);
+            scrollToSection(id);
+          }}
+        />
+      )}
 
       <div className="space-y-16 md:space-y-20">
         <section
@@ -290,20 +269,23 @@ export function ProgramTabs() {
               id={section.id}
               style={{ scrollMarginTop }}
               aria-labelledby={`${section.id}-heading`}
+              className={section.id === 'programs-adaptive' ? 'pt-10 md:pt-14' : undefined}
             >
               {hero ? <ProgramSectionHero config={hero} /> : null}
 
-              <div className="mb-6 max-w-2xl md:mb-7">
-                <h2
-                  id={`${section.id}-heading`}
-                  className="break-keep text-pretty text-[clamp(1.375rem,3.5vw,1.875rem)] font-semibold tracking-[-0.04em] text-[#1A1A1A] [word-break:keep-all]"
-                >
-                  {section.title}
-                </h2>
-                <p className="mt-2 break-keep text-base leading-7 text-gray-600 [word-break:keep-all] md:leading-8">
-                  {section.subtitle}
-                </p>
-              </div>
+              {section.id !== 'programs-kids' && section.id !== 'programs-adaptive' && (
+                <div className="mb-6 max-w-2xl md:mb-7">
+                  <h2
+                    id={`${section.id}-heading`}
+                    className="break-keep text-pretty text-[clamp(1.375rem,3.5vw,1.875rem)] font-semibold tracking-[-0.04em] text-[#1A1A1A] [word-break:keep-all]"
+                  >
+                    {section.title}
+                  </h2>
+                  <p className="mt-2 break-keep text-base leading-7 text-gray-600 [word-break:keep-all] md:leading-8">
+                    {section.subtitle}
+                  </p>
+                </div>
+              )}
 
               {accordionSections.has(section.id as ProgramAccordionSectionId) && (
                 <ProgramCoursesAccordion
@@ -313,8 +295,20 @@ export function ProgramTabs() {
                   chromeOffset={chromeOffset}
                 />
               )}
-              {section.id === 'programs-kids' && <KidsFreedivingCard />}
-              {section.id === 'programs-adaptive' && <AdaptiveFreedivingCard />}
+              {section.id === 'programs-kids' && (
+                <KidsFreedivingCard
+                  headingId={`${section.id}-heading`}
+                  title={section.title}
+                  subtitle={section.subtitle}
+                />
+              )}
+              {section.id === 'programs-adaptive' && (
+                <AdaptiveFreedivingCard
+                  headingId={`${section.id}-heading`}
+                  title={section.title}
+                  subtitle={section.subtitle}
+                />
+              )}
             </section>
           );
         })}

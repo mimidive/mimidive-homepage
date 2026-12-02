@@ -1,14 +1,6 @@
 import Link from 'next/link';
-import { kidsFreediving, trainerProfile, type KidsFreedivingPlan } from '@/lib/content';
+import { BRAND, kidsFreediving, trainerProfile, type KidsFreedivingPlan } from '@/lib/content';
 import { imageAlt, marketingImages } from '@/lib/marketing-images';
-
-const areas = [
-  { no: '01', title: '물과 친해지기', body: '물에 대한 적응과 수중 환경 이해' },
-  { no: '02', title: '호흡과 신체 이해', body: '호흡, 신체 움직임, 물속에서의 편안함' },
-  { no: '03', title: '프리다이빙 기초', body: '마스크, 핀, 스노클링, 수중 이동' },
-  { no: '04', title: '생존수영 및 해양안전', body: '물 위에서 뜨기, 이동, 구조 요청, 안전수칙' },
-  { no: '05', title: '바다와 해양환경', body: '제주 바다와 해양생물, 해양환경 이해' },
-] as const;
 
 const classFacts = [
   { label: '대상', value: '어린이 및 청소년' },
@@ -16,6 +8,11 @@ const classFacts = [
   { label: '수업 형태', value: '1:1 개인 수업 (그룹 수업은 상담 후 진행)' },
   { label: '수업 장소', value: '실내 수영장 및 제주 바다' },
   { label: '교육 방식', value: '연령, 발달 단계, 수영 능력과 적응 수준에 따른 맞춤 교육' },
+  {
+    label: '수업 시간',
+    value: '1시간 30분~2시간',
+    note: '수업 장소와 수업 전 안전 브리핑 및 실제 교육 시간은 아이의 적응도에 따라 달라질 수 있습니다.',
+  },
 ] as const;
 
 const safetyPoints = [
@@ -174,22 +171,24 @@ function PriceTable({ plan, collapsible = false }: { plan: KidsFreedivingPlan; c
             <div className="min-w-0">
               <PriceHeading plan={plan} />
             </div>
-            <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10">
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </span>
+            <div className="flex shrink-0 flex-col items-end gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+              <p className="text-xs font-semibold text-[#D7EEF6] group-open:hidden">눌러서 가격 보기</p>
+            </div>
           </div>
-          <p className="mt-3 text-xs font-semibold text-[#D7EEF6] group-open:hidden">눌러서 가격 보기</p>
         </summary>
         <PriceRows plan={plan} />
       </details>
@@ -209,10 +208,10 @@ export function KidsFreedivingDetail() {
               {kidsFreediving.english}
             </p>
             <h1 className="mt-4 break-keep text-pretty text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.16] tracking-[-0.04em] text-gray-900 [word-break:keep-all]">
-              아이들의 첫 번째 물 속 탐험
+              물과 친해지고, 바다를 배우다.
             </h1>
             <p className="mt-5 text-base leading-8 text-gray-600 [word-break:keep-all] md:text-lg">
-              물과 친해지고, 호흡을 배우고, 새로운 수중 세상을 경험하는 시간.
+              아이들의 첫 물 경험부터 생존수영과 해양환경 교육까지. 안전하고 즐거운 물속 경험을 만들어갑니다.
             </p>
           </div>
           <div className="overflow-hidden rounded-[1.75rem] border border-[#5F7C8A]/10">
@@ -226,8 +225,9 @@ export function KidsFreedivingDetail() {
         </div>
       </section>
 
-      <section className="section-y">
-        <div className="page-shell max-w-3xl">
+      <section id="kids-intro" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
+        <div className="page-shell">
+          <div className="mx-auto max-w-3xl">
           <div className="content-card rounded-[2rem] p-6 md:p-12">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-sky-700">
               <svg viewBox="0 0 80 48" className="h-8 w-12 shrink-0" fill="currentColor" aria-hidden="true">
@@ -246,168 +246,48 @@ export function KidsFreedivingDetail() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
-        <div className="page-shell">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Curriculum</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">
-            단계별 교육 커리큘럼
-          </h2>
-          <div className="mt-8 space-y-6">
-            {kidsFreediving.sessions.map((session) => (
-              <article
-                key={session.step}
-                className="overflow-hidden rounded-[1.75rem] border border-[#5F7C8A]/10 bg-[#FAFAF8]"
-              >
-                <div>
-                  <div className="relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={session.image}
-                      alt={session.imageAlt}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6 md:p-8">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5F7C8A]">
-                      {session.step}
-                    </p>
-                    <h3 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-gray-900 [word-break:keep-all] md:text-2xl">
-                      {session.title} · {session.subtitle}
-                    </h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-gray-400">
-                      {session.english}
-                    </p>
-                    <p className="mt-4 text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
-                      {session.summary}
-                    </p>
-                    <div className="mt-6 space-y-5">
-                      {session.items.map((item) => (
-                        <div key={item.title}>
-                          <h4 className="text-sm font-semibold text-gray-900 md:text-base">{item.title}</h4>
-                          <ul className="mt-2 space-y-1.5">
-                            {item.details.map((detail) => (
-                              <li
-                                key={detail}
-                                className="flex gap-3 text-sm leading-6 text-gray-600 [word-break:keep-all] md:text-base md:leading-7"
-                              >
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5F7C8A]/45" />
-                                <span>{detail}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="mt-6 text-sm font-semibold leading-7 text-[#123044] [word-break:keep-all]">
-                      교육 목표: {session.goal}
-                    </p>
-                    {'note' in session && session.note ? (
-                      <p className="mt-3 text-sm leading-7 text-gray-500 [word-break:keep-all]">
-                        {session.note}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="section-y pt-0">
+      <section id="kids-class" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
         <div className="page-shell">
-          <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">
-            교육 프로그램 핵심 영역
-          </h2>
-          <div className="mt-8 overflow-hidden rounded-[1.5rem] border border-[#5F7C8A]/10">
+          <div className="mx-auto max-w-3xl">
+          <div className="overflow-hidden rounded-[1.5rem] border border-[#5F7C8A]/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/kids-areas.jpg"
-              alt="강사와 두 어린이가 물속에서 손을 잡고 웃는 모습"
-              className="aspect-[16/9] w-full object-cover object-center"
+              src="/kids-briefing.jpg"
+              alt="강사가 어린이들에게 노트북으로 바닷속 모습을 설명하는 수업"
+              className="aspect-[3/2] w-full object-cover object-center"
             />
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {areas.map((area) => (
-              <article key={area.no} className="content-card rounded-[1.5rem] p-5">
-                <p className="text-xs font-semibold tracking-[0.16em] text-[#5F7C8A]">{area.no}</p>
-                <h3 className="mt-3 text-base font-semibold tracking-[-0.03em] text-gray-900 [word-break:keep-all]">
-                  {area.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600 [word-break:keep-all]">{area.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
-        <div className="page-shell grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Kids Class</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">
-              교육 대상 및 수업 방식
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
-              모든 어린이가 같은 속도로 진도를 나가지 않습니다. 아이의 상태에 맞춰 교육 단계를 조절합니다.
-            </p>
-          </div>
-          <dl className="content-card divide-y divide-[#5F7C8A]/10 rounded-[1.5rem]">
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Kids Class</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 [word-break:keep-all] md:text-3xl">
+            교육 대상 및 수업 방식
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
+            모든 어린이가 같은 속도로 진도를 나가지 않습니다. 아이의 상태에 맞춰 교육 단계를 조절합니다.
+          </p>
+          <dl className="content-card mt-6 divide-y divide-[#5F7C8A]/10 rounded-[1.5rem]">
             {classFacts.map((fact) => (
-              <div key={fact.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4 md:px-6">
+              <div key={fact.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4 md:px-6">
                 <dt className="text-sm font-semibold text-[#123044]">{fact.label}</dt>
-                <dd className="text-sm leading-6 text-gray-700 [word-break:keep-all] md:text-base">{fact.value}</dd>
+                <dd className="text-sm leading-6 text-gray-700 [word-break:keep-all] md:text-base">
+                  {fact.value}
+                  {'note' in fact ? (
+                    <span className="mt-1 block text-sm leading-6 text-gray-500 [word-break:keep-all]">
+                      {fact.note}
+                    </span>
+                  ) : null}
+                </dd>
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
-        <div className="page-shell">
-          <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">수업료</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base">
-            표시 금액은 현금가입니다. 
-          </p>
-          <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            {privateClass ? <PriceTable plan={privateClass} /> : null}
-            {groupClass ? <PriceTable plan={groupClass} collapsible /> : null}
-          </div>
-          <div className="mt-5 flex justify-end">
-            <p className="inline-flex rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-700 ring-1 ring-sky-700/15 [word-break:keep-all] md:text-base">
-              가족 수업은 별도 문의입니다.
-            </p>
           </div>
         </div>
       </section>
 
-      <section className="section-y pt-0">
-        <div className="page-shell grid gap-6 lg:grid-cols-2">
-          <article className="content-card rounded-[1.5rem] p-6 md:p-8">
-            <h2 className="text-lg font-semibold tracking-[-0.03em] text-gray-900">시설 이용 및 추가 비용</h2>
-            <ul className="mt-4 space-y-2">
-              {kidsFreediving.extras.map((extra) => (
-                <li key={extra.label} className="text-sm text-gray-700 md:text-base">
-                  {extra.label}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm font-semibold text-sky-700">별도 문의</p>
-          </article>
-          <article className="content-card rounded-[1.5rem] p-6 md:p-8">
-            <h2 className="text-lg font-semibold tracking-[-0.03em] text-gray-900">수업 시간</h2>
-            <p className="mt-4 text-2xl font-semibold tracking-[-0.04em] text-[#123044]">1시간 30분~2시간</p>
-            <p className="mt-4 text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
-              저장된 수업 시간은 1시간 30분에서 2시간입니다. 수영장과 바다를 나눈 시간, 수업 전 안전 브리핑 시간은 따로 정해 두지 않았습니다. 수업 장소와 아이의 적응도에 따라 실제 교육 시간은 달라질 수 있습니다.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
+      <section id="kids-safety" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
         <div className="page-shell">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Kids Safety</p>
           <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-[-0.04em] text-gray-900 [word-break:keep-all] md:text-3xl">
@@ -453,7 +333,131 @@ export function KidsFreedivingDetail() {
         </div>
       </section>
 
-      <section className="section-y pt-0">
+      <section id="kids-curriculum" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
+        <div className="page-shell">
+          <div className="mx-auto max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Curriculum</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">
+            단계별 교육 커리큘럼
+          </h2>
+          <div className="mt-8 space-y-6">
+            {kidsFreediving.sessions.map((session) => (
+              <article
+                key={session.step}
+                className="overflow-hidden rounded-[1.75rem] border border-[#5F7C8A]/10 bg-[#FAFAF8]"
+              >
+                <div>
+                  <div className="relative">
+                    {'images' in session && session.images ? (
+                      <div className="grid sm:grid-cols-2">
+                        {session.images.map((photo) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            key={photo.src}
+                            src={photo.src}
+                            alt={photo.alt}
+                            className="aspect-[3/2] w-full object-cover"
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={session.image}
+                        alt={session.imageAlt}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="p-6 md:p-8">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5F7C8A]">
+                      {session.step}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-gray-900 [word-break:keep-all] md:text-2xl">
+                      {session.title} · {session.subtitle}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-gray-400">
+                      {session.english}
+                    </p>
+                    <p className="mt-4 text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
+                      {session.summary}
+                    </p>
+                    <details className="group mt-5">
+                      <summary className="inline-flex cursor-pointer list-none text-sm font-semibold text-[#5F7C8A] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#123044] [&::-webkit-details-marker]:hidden">
+                        <span className="group-open:hidden">상세 내용 더보기</span>
+                        <span className="hidden group-open:inline">접기</span>
+                      </summary>
+                      <div className="mt-6 space-y-5">
+                        {session.items.map((item) => (
+                          <div key={item.title}>
+                            <h4 className="text-sm font-semibold text-gray-900 md:text-base">{item.title}</h4>
+                            <ul className="mt-2 space-y-1.5">
+                              {item.details.map((detail) => (
+                                <li
+                                  key={detail}
+                                  className="flex gap-3 text-sm leading-6 text-gray-600 [word-break:keep-all] md:text-base md:leading-7"
+                                >
+                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5F7C8A]/45" />
+                                  <span>{detail}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-6 text-sm font-semibold leading-7 text-[#123044] [word-break:keep-all]">
+                        교육 목표: {session.goal}
+                      </p>
+                      {'note' in session && session.note ? (
+                        <p className="mt-3 text-sm leading-7 text-gray-500 [word-break:keep-all]">
+                          {session.note}
+                        </p>
+                      ) : null}
+                    </details>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kids-price" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
+        <div className="page-shell">
+          <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">수업료</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base">
+            표시 금액은 현금가입니다. 
+          </p>
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            {privateClass ? <PriceTable plan={privateClass} /> : null}
+            {groupClass ? <PriceTable plan={groupClass} collapsible /> : null}
+          </div>
+          <div className="mt-5 flex justify-end">
+            <p className="inline-flex rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-700 ring-1 ring-sky-700/15 [word-break:keep-all] md:text-base">
+              가족 수업은 별도 문의입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
+        <div className="page-shell">
+          <article className="content-card rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="text-lg font-semibold tracking-[-0.03em] text-gray-900">시설 이용 및 추가 비용</h2>
+            <ul className="mt-4 space-y-2">
+              {kidsFreediving.extras.map((extra) => (
+                <li key={extra.label} className="text-sm text-gray-700 md:text-base">
+                  {extra.label}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm font-semibold text-sky-700">수업료와 별도 · 문의</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="kids-instructor" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
         <div className="page-shell">
           <article className="content-card rounded-[1.75rem] p-6 md:p-10">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -469,6 +473,9 @@ export function KidsFreedivingDetail() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Instructor</p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900">{trainerProfile.name}</h2>
                 <p className="mt-2 text-sm text-gray-500">{trainerProfile.title}</p>
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
+                  어린이 수업에서는 안전, 세심한 관찰, 아이마다 다른 속도에 맞춘 지도를 먼저 둡니다.
+                </p>
                 <ul className="mt-5 space-y-2">
                   {trainerProfile.credentials.map((item) => (
                     <li key={item} className="text-sm leading-7 text-gray-700 md:text-base">
@@ -476,9 +483,6 @@ export function KidsFreedivingDetail() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-600 [word-break:keep-all] md:text-base md:leading-8">
-                  어린이 수업에서는 안전, 세심한 관찰, 아이마다 다른 속도에 맞춘 지도를 먼저 둡니다.
-                </p>
                 <Link href="/instructor/intro" className="mt-6 inline-block text-sm font-semibold text-sky-700">
                   강사 소개 보기 →
                 </Link>
@@ -488,7 +492,7 @@ export function KidsFreedivingDetail() {
         </div>
       </section>
 
-      <section className="section-y pt-0">
+      <section id="kids-contact" className="section-y scroll-mt-[calc(var(--header-h)+8rem)] pt-0 sm:scroll-mt-[calc(var(--header-h)+9.5rem)]">
         <div className="page-shell">
           <div className="overflow-hidden rounded-[2rem] bg-[#123044] text-white md:grid md:grid-cols-2 md:items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -512,6 +516,17 @@ export function KidsFreedivingDetail() {
               >
                 수업 일정 및 상담 문의하기
               </Link>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-semibold text-[#D7EEF6]">
+                <a href={BRAND.kakaoChatUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                  카카오톡 상담
+                </a>
+                <a href={`tel:${BRAND.phone.replace(/-/g, '')}`} className="underline-offset-4 hover:underline">
+                  {BRAND.phone}
+                </a>
+                <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                  인스타그램
+                </a>
+              </div>
             </div>
           </div>
         </div>

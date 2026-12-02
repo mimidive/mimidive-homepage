@@ -10,4 +10,5 @@ export const navigation: NavItem[] = [
   { label: '숙소안내', href: '/accommodation' },
   { label: '문의', href: '/booking' },
   { label: '수강생 전용', href: '/notice' },
+  { label: 'STUDENT CENTER', href: '/student' },
 ];

@@ -8,9 +8,11 @@ const buttonBase =
 function InquiryLinks({
   tone,
   secondLabel,
+  showConsult = true,
 }: {
   tone: 'light' | 'dark';
   secondLabel: string;
+  showConsult?: boolean;
 }) {
   const kakao = getKakaoChatUrl();
   const primary =
@@ -24,9 +26,11 @@ function InquiryLinks({
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <Link href="/booking" className={`${buttonBase} ${primary}`}>
-        프로그램 상담하기
-      </Link>
+      {showConsult ? (
+        <Link href="/booking" className={`${buttonBase} ${primary}`}>
+          프로그램 상담하기
+        </Link>
+      ) : null}
       {kakao ? (
         <a href={kakao} target="_blank" rel="noopener noreferrer" className={`${buttonBase} ${secondary}`}>
           {secondLabel}
@@ -58,7 +62,7 @@ export function AdaptiveFreedivingDetail() {
     <>
       <section className="ocean-hero pb-16 pt-[calc(var(--header-h)+2.75rem)] md:pb-24 md:pt-[calc(var(--header-h)+3.5rem)]">
         <div className="page-shell grid items-center gap-10 md:grid-cols-2">
-          <div>
+          <div className="order-2 md:order-1">
             <p className="text-sm font-semibold tracking-[-0.02em] text-[#123044] [word-break:keep-all] md:text-base">
               {adaptiveFreediving.title}
             </p>
@@ -68,16 +72,14 @@ export function AdaptiveFreedivingDetail() {
             <h1 className="mt-4 break-keep text-pretty text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-gray-900 [word-break:keep-all]">
               모두가 같은 방식으로 물을 경험할 필요는 없습니다.
             </h1>
-            <div className="mt-5 space-y-3 text-base leading-8 text-gray-600 [word-break:keep-all] md:text-lg">
-              <p>물과 친해지는 시간부터 생존수영, 프리다이빙, 호흡과 이완까지.</p>
-              <p>사람마다 신체적 특성과 움직임, 물에 대한 경험은 모두 다릅니다.</p>
-              <p>MIMIDIVE는 각자의 특성과 속도에 맞는 수중활동을 함께 찾아갑니다.</p>
-            </div>
+            <p className="mt-5 text-base leading-8 text-gray-600 [word-break:keep-all] md:text-lg">
+              물 적응, 생존수영, 프리다이빙, 호흡과 이완을 함께합니다.
+            </p>
             <div className="mt-8">
               <InquiryLinks tone="light" secondLabel="교육 문의하기" />
             </div>
           </div>
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#5F7C8A]/10">
+          <div className="order-1 overflow-hidden rounded-[1.75rem] border border-[#5F7C8A]/10 md:order-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={adaptiveFreediving.heroImage}
@@ -90,20 +92,14 @@ export function AdaptiveFreedivingDetail() {
 
       <section className="section-y">
         <div className="page-shell max-w-3xl">
-          <div className="content-card rounded-[2rem] p-6 md:p-12">
-            <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 [word-break:keep-all] md:text-3xl">
-              나에게 맞는 방식으로 물을 경험하다.
-            </h2>
-            <div className="mt-5 space-y-5 text-base leading-8 text-gray-700 [word-break:keep-all] md:leading-9">
-              <p>물속에서는 누구나 자신만의 방식으로 움직일 수 있습니다.</p>
-              <p>
-                MIMIDIVE의 장애인 맞춤형 수중활동 교육은 물에 대한 낯섦을 줄이고, 자신의 몸과 호흡을 이해하며, 안전하게 수중 환경을 경험할 수 있도록 돕는 프로그램입니다.
-              </p>
-              <p>
-                정해진 교육 방식에 참여자를 맞추기보다 참여자의 신체적 특성과 활동 능력, 물에 대한 경험, 필요한 지원을 고려해 교육 내용을 구성합니다.
-              </p>
-              <p>물 적응과 생존수영부터 프리다이빙 기초 체험, 호흡과 이완, 해양안전까지 다양한 수중활동을 경험할 수 있습니다.</p>
-            </div>
+          <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 [word-break:keep-all] md:text-3xl">
+            모든 사람에게 같은 수업이 필요한 것은 아닙니다.
+          </h2>
+          <div className="mt-4 space-y-4 text-base leading-8 text-gray-600 [word-break:keep-all]">
+            <p>같은 장애 유형이라도 신체적 특성과 활동 능력, 감각과 의사소통 방식, 물에 대한 경험은 모두 다릅니다.</p>
+            <p>MIMIDIVE는 장애 유형만으로 교육 가능 여부를 판단하지 않습니다.</p>
+            <p>사전 상담을 통해 참여자의 특성과 필요한 지원을 확인하고, 개인에게 적합한 교육 목표와 방법을 함께 설계합니다.</p>
+            <p>물에 대한 낯섦을 줄이고, 몸과 호흡을 이해하며, 안전하게 수중 환경을 경험하도록 돕습니다.</p>
           </div>
         </div>
       </section>
@@ -149,41 +145,19 @@ export function AdaptiveFreedivingDetail() {
       </section>
 
       <section className="section-y pt-0">
-        <div className="page-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.04em] text-gray-900 [word-break:keep-all] md:text-3xl">
-              모든 사람에게 같은 수업이 필요한 것은 아닙니다.
-            </h2>
-            <div className="mt-4 space-y-4 text-base leading-8 text-gray-600 [word-break:keep-all]">
-              <p>같은 장애 유형이라도 신체적 특성과 활동 능력, 감각과 의사소통 방식, 물에 대한 경험은 모두 다릅니다.</p>
-              <p>MIMIDIVE는 장애 유형만으로 교육 가능 여부를 판단하지 않습니다.</p>
-              <p>사전 상담을 통해 참여자의 특성과 필요한 지원을 확인하고, 개인에게 적합한 교육 목표와 방법을 함께 설계합니다.</p>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <article className="content-card rounded-[1.5rem] p-6">
-              <h3 className="text-base font-semibold text-gray-900">사전 상담에서 확인할 사항</h3>
-              <ul className="mt-4 space-y-2">
-                {adaptiveFreediving.consultItems.map((item) => (
-                  <li key={item} className="text-sm leading-7 text-gray-700 [word-break:keep-all] md:text-base">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className="content-card rounded-[1.5rem] p-6">
-              <h3 className="text-base font-semibold text-gray-900">가능한 교육 형태</h3>
-              <ul className="mt-4 space-y-2">
-                {adaptiveFreediving.formats.map((item) => (
-                  <li key={item} className="text-sm leading-7 text-gray-700 [word-break:keep-all] md:text-base">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm font-semibold leading-7 text-sky-700 [word-break:keep-all]">
-                실제 진행 여부와 방식은 사전 상담 후 결정합니다.
-              </p>
-            </article>
+        <div className="page-shell">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Program Information</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">프로그램 운영 안내</h2>
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+            <dl className="content-card divide-y divide-[#5F7C8A]/10 rounded-[1.5rem]">
+              {adaptiveFreediving.facts.map((fact) => (
+                <div key={fact.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[8rem_1fr] sm:gap-4 md:px-6">
+                  <dt className="text-sm font-semibold text-[#123044]">{fact.label}</dt>
+                  <dd className="text-sm leading-7 text-gray-700 [word-break:keep-all] md:text-base">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <VoucherNote />
           </div>
         </div>
       </section>
@@ -204,51 +178,6 @@ export function AdaptiveFreedivingDetail() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
-        <div className="page-shell">
-          <div className="rounded-[2rem] bg-[#123044] px-6 py-10 text-white md:px-10 md:py-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D7EEF6]">Safety</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] [word-break:keep-all] md:text-3xl">
-              안전이 가장 먼저입니다.
-            </h2>
-            <ol className="mt-8 grid gap-3 md:grid-cols-2">
-              {adaptiveFreediving.principles.map((principle, index) => (
-                <li
-                  key={principle}
-                  className="flex gap-3 rounded-[1.25rem] bg-white/10 px-4 py-4 text-sm leading-7 [word-break:keep-all] md:text-base"
-                >
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold">
-                    {index + 1}
-                  </span>
-                  <span>{principle}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 max-w-3xl text-sm leading-7 text-[#D7EEF6] [word-break:keep-all] md:text-base md:leading-8">
-              모든 장애 유형에 같은 교육이 가능한 것은 아닙니다. 개인별 평가를 통해 활동 범위를 결정합니다.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y pt-0">
-        <div className="page-shell">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]">Program Information</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-gray-900 md:text-3xl">프로그램 운영 안내</h2>
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-            <dl className="content-card divide-y divide-[#5F7C8A]/10 rounded-[1.5rem]">
-              {adaptiveFreediving.facts.map((fact) => (
-                <div key={fact.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[8rem_1fr] sm:gap-4 md:px-6">
-                  <dt className="text-sm font-semibold text-[#123044]">{fact.label}</dt>
-                  <dd className="text-sm leading-7 text-gray-700 [word-break:keep-all] md:text-base">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <VoucherNote />
-          </div>
         </div>
       </section>
 
@@ -291,13 +220,13 @@ export function AdaptiveFreedivingDetail() {
               나에게 맞는 수중활동을 시작해 보세요.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[#D7EEF6] [word-break:keep-all] md:text-base md:leading-8">
-              처음부터 잘할 필요는 없습니다. 나에게 맞는 속도와 방법으로, 물과 친해지는 첫걸음부터 함께합니다.
+              나에게 맞는 속도와 방법으로, 물과 친해지는 첫걸음부터 함께합니다.
             </p>
             <p className="mt-4 text-sm font-semibold text-white [word-break:keep-all] md:text-base">
               {adaptiveFreediving.voucherTitle}. {adaptiveFreediving.voucherBody}
             </p>
             <div className="mt-8">
-              <InquiryLinks tone="dark" secondLabel="문의하기" />
+              <InquiryLinks tone="dark" secondLabel="문의하기" showConsult={false} />
             </div>
           </div>
         </div>

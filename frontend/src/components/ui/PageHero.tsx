@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { PhotoSlider } from '@/components/ui/PhotoSlider';
 import { ReadableText } from '@/components/ui/ReadableText';
 import { imageAlt, oceanImages } from '@/lib/marketing-images';
 
@@ -17,6 +18,11 @@ type HeroImage = {
   fit?: 'cover' | 'contain';
 };
 
+type Slide = {
+  src: string;
+  alt: string;
+};
+
 type Props = {
   eyebrow?: string;
   title: string;
@@ -25,15 +31,18 @@ type Props = {
   compact?: boolean;
   image?: HeroImage;
   secondaryImage?: HeroImage;
+  slides?: readonly Slide[];
 };
 
-export function PageHero({ eyebrow, title, description, ctas, compact, image, secondaryImage }: Props) {
+export function PageHero({ eyebrow, title, description, ctas, compact, image, secondaryImage, slides }: Props) {
   const heroImage = image ?? {
     src: oceanImages.hero,
     alt: imageAlt.hero,
     objectPosition: 'center center',
   };
-  const showImageOnMobile = Boolean(image);
+  const hasSlides = Boolean(slides && slides.length > 0);
+  const widePhoto = Boolean(secondaryImage || hasSlides);
+  const showImageOnMobile = Boolean(image || hasSlides);
 
   return (
     <section
@@ -45,8 +54,10 @@ export function PageHero({ eyebrow, title, description, ctas, compact, image, se
     >
       <div
         className={
-          secondaryImage
-            ? 'page-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12'
+          widePhoto
+            ? hasSlides
+              ? 'page-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-14'
+              : 'page-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12'
             : 'page-shell grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12'
         }
       >
@@ -86,9 +97,12 @@ export function PageHero({ eyebrow, title, description, ctas, compact, image, se
         </div>
         <div
           className={`photo-card rounded-[2.25rem] p-4 sm:p-5 ${
-            secondaryImage ? 'mx-auto w-full max-w-3xl lg:mx-0 lg:max-w-none lg:justify-self-center' : ''
-          } ${showImageOnMobile ? '' : 'hidden lg:block'}`}
+            widePhoto ? 'mx-auto w-full max-w-3xl lg:mx-0 lg:max-w-none lg:justify-self-center' : ''
+          } ${hasSlides ? 'order-first lg:order-none' : ''} ${showImageOnMobile ? '' : 'hidden lg:block'}`}
         >
+          {slides && slides.length > 0 ? (
+            <PhotoSlider slides={slides} />
+          ) : (
           <div className={secondaryImage ? 'grid gap-3 md:grid-cols-[1fr_0.78fr] md:items-center' : ''}>
             {[heroImage, secondaryImage].filter(Boolean).map((item, index) => {
               const currentImage = item as HeroImage;
@@ -116,6 +130,7 @@ export function PageHero({ eyebrow, title, description, ctas, compact, image, se
               );
             })}
           </div>
+          )}
         </div>
       </div>
     </section>

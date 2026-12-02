@@ -43,6 +43,22 @@ export const api = {
         '/auth/login',
         { method: 'POST', body: { email, password } },
       ),
+    registerStudent: (body: {
+      name: string;
+      birthDate?: string;
+      gender?: string;
+      phone: string;
+      email: string;
+      region?: string;
+      address?: string;
+      password: string;
+      footSizeMm?: number;
+      topSize?: string;
+    }) =>
+      request<{ accessToken: string; user: { id: number; email: string; role: string } }>(
+        '/auth/register',
+        { method: 'POST', body },
+      ),
   },
   notices: {
     list: () => request<import('./types').Notice[]>('/notices'),
@@ -94,7 +110,11 @@ export const api = {
     create: (data: {
       name: string;
       phone: string;
+      email: string;
       emergencyContact: string;
+      course: string;
+      footSize: string;
+      topSize: string;
       agreed: boolean;
       signatureDataUrl: string;
     }) => request<import('./types').SafetyWaiver>('/waivers', { method: 'POST', body: data }),
@@ -103,4 +123,71 @@ export const api = {
     delete: (id: number, token: string) =>
       request<void>(`/waivers/${id}`, { method: 'DELETE', token }),
   },
+  students: {
+    me: (token: string) => request<StudentProfile>('/students/me', { token }),
+    update: (token: string, body: Partial<StudentProfile>) =>
+      request<StudentProfile>('/students/me', { method: 'PATCH', body, token }),
+  },
+  consents: {
+    current: (token: string) => request<ConsentPacket>('/students/consents/current', { token }),
+    mine: (token: string) =>
+      request<{ submission: ConsentSubmission | null }>('/students/consents/me', { token }),
+    submit: (
+      token: string,
+      body: {
+        version: string;
+        agreedCodes: string[];
+        isMinor: boolean;
+        signatureDataUrl: string;
+        healthNote?: string;
+        guardianName?: string;
+        guardianPhone?: string;
+        guardianRelation?: string;
+        guardianSignatureDataUrl?: string;
+      },
+    ) => request<ConsentSubmission>('/students/consents', { method: 'POST', body, token }),
+  },
+};
+
+export type ConsentDocument = {
+  code: string;
+  title: string;
+  required: boolean;
+  body: string;
+};
+
+export type ConsentPacket = {
+  version: string;
+  documents: ConsentDocument[];
+};
+
+export type ConsentItem = ConsentDocument & { agreed: boolean };
+
+export type ConsentSubmission = {
+  id: number;
+  signerName: string;
+  signatureDataUrl: string;
+  photoConsent: boolean;
+  healthNote: string | null;
+  isMinor: boolean;
+  guardianName: string | null;
+  guardianPhone: string | null;
+  guardianRelation: string | null;
+  guardianSignatureDataUrl: string | null;
+  version: string;
+  createdAt: string;
+  items: ConsentItem[];
+};
+
+export type StudentProfile = {
+  id: number;
+  name: string;
+  birthDate: string | null;
+  gender: string | null;
+  phone: string;
+  email: string;
+  region: string | null;
+  address: string | null;
+  footSizeMm: number | null;
+  topSize: string | null;
 };

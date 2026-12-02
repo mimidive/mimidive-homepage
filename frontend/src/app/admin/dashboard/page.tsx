@@ -376,8 +376,16 @@ function WaiversAdmin({
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-cyan-400">
-                  {waiver.phone} · 비상연락망 {waiver.emergencyContact}
+                  {waiver.phone}
+                  {waiver.email ? ` · ${waiver.email}` : ''} · 비상연락망 {waiver.emergencyContact}
                 </p>
+                {(waiver.course || waiver.footSize || waiver.topSize) && (
+                  <p className="mt-1 text-sm text-white/70">
+                    {waiver.course}
+                    {waiver.footSize ? ` · 발 ${waiver.footSize}` : ''}
+                    {waiver.topSize ? ` · 상의 ${waiver.topSize}` : ''}
+                  </p>
+                )}
                 <p className="mt-2 text-xs text-white/30">
                   {new Date(waiver.createdAt).toLocaleString('ko-KR')}
                 </p>

@@ -20,7 +20,11 @@ export class WaiversService {
       data: {
         name: dto.name,
         phone: dto.phone,
+        email: dto.email,
         emergencyContact: dto.emergencyContact,
+        course: dto.course,
+        footSize: dto.footSize,
+        topSize: dto.topSize,
         agreed: dto.agreed,
         signatureDataUrl: dto.signatureDataUrl,
       },
@@ -56,7 +60,11 @@ export class WaiversService {
     id: number;
     name: string;
     phone: string;
+    email: string;
     emergencyContact: string;
+    course: string;
+    footSize: string;
+    topSize: string;
     agreed: boolean;
     signatureDataUrl: string;
     createdAt: Date;
@@ -82,6 +90,10 @@ export class WaiversService {
         <h2>안전 교육 서약서 제출</h2>
         <p><strong>이름:</strong> ${this.escapeHtml(waiver.name)}</p>
         <p><strong>휴대폰:</strong> ${this.escapeHtml(waiver.phone)}</p>
+        <p><strong>이메일:</strong> ${this.escapeHtml(waiver.email)}</p>
+        <p><strong>수업:</strong> ${this.escapeHtml(waiver.course)}</p>
+        <p><strong>렌탈 발 사이즈:</strong> ${this.escapeHtml(waiver.footSize)}</p>
+        <p><strong>렌탈 상의 사이즈:</strong> ${this.escapeHtml(waiver.topSize)}</p>
         <p><strong>비상연락망:</strong> ${this.escapeHtml(waiver.emergencyContact)}</p>
         <p><strong>서약 확인:</strong> ${waiver.agreed ? '동의' : '미동의'}</p>
         <p><strong>제출 시간:</strong> ${submittedAt}</p>

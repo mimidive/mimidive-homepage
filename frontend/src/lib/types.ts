@@ -46,7 +46,11 @@ export interface SafetyWaiver {
   id: number;
   name: string;
   phone: string;
+  email: string;
   emergencyContact: string;
+  course: string;
+  footSize: string;
+  topSize: string;
   agreed: boolean;
   signatureDataUrl: string;
   emailSent: boolean;

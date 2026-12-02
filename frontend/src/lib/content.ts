@@ -302,6 +302,24 @@ export const programNavItems = [
 
 export type ProgramNavId = (typeof programNavItems)[number]['id'];
 
+const courseSlugNavAliases: Record<string, ProgramNavId> = {
+  depth: 'programs-advanced',
+  indoor: 'programs-advanced',
+};
+
+export function programNavIdForCourse(slug: string): ProgramNavId | null {
+  const alias = courseSlugNavAliases[slug];
+  if (alias) return alias;
+
+  for (const section of programSections) {
+    if ((section.slugs as readonly string[]).includes(slug)) {
+      return section.id;
+    }
+  }
+
+  return null;
+}
+
 export const programSections = [
   {
     id: 'programs-cert' as const,
@@ -584,7 +602,7 @@ export const kidsFreediving = {
   sessions: [
     {
       step: 'STEP 01',
-      title: '1회차',
+      title: 'STEP 1',
       subtitle: '물에 적응하기',
       english: 'WATER ADAPTATION',
       summary: '처음 물을 접하는 아이들이 편안하게 수중 환경에 적응하는 단계입니다.',
@@ -613,12 +631,16 @@ export const kidsFreediving = {
     },
     {
       step: 'STEP 02',
-      title: '2회차',
+      title: 'STEP 2',
       subtitle: '생존수영과 기초 잠영',
       english: 'WATER SAFETY & BASIC UNDERWATER MOVEMENT',
       summary: '물속에서 자신의 신체를 이해하고 기본적인 안전 활동을 익히는 단계입니다.',
       image: '/kids-swim.jpg',
       imageAlt: '강사가 곁에서 함께하며 마스크를 쓰고 헤엄치는 어린이',
+      images: [
+        { src: '/kids-swim.jpg', alt: '강사가 곁에서 함께하며 마스크를 쓰고 헤엄치는 어린이' },
+        { src: '/kids-step2.jpg', alt: '수영장에서 어린이가 고리를 통과하고 강사가 곁에서 함께하는 모습' },
+      ],
       goal: '물속에서 안전하게 움직이는 방법과 자신의 신체 움직임 이해하기.',
       note: '1~5m 수심 활동은 아이의 연령, 수영 능력, 수중 적응도 및 현장 안전 조건을 먼저 평가한 후 강사의 직접 감독과 적절한 안전 체계가 확보되는 경우에만 개별적으로 진행합니다. 깊이 도달 자체를 교육 목표로 삼지 않습니다.',
       items: [
@@ -639,7 +661,7 @@ export const kidsFreediving = {
     },
     {
       step: 'STEP 03',
-      title: '3회차 이후',
+      title: 'STEP 3',
       subtitle: '수중 적응 및 프리다이빙 기초',
       english: 'UNDERWATER ADAPTATION',
       summary: '기초적인 수중 환경에 익숙해진 아이들을 대상으로 개인의 적응 수준에 맞춰 진행하는 단계입니다.',
@@ -662,7 +684,50 @@ export const kidsFreediving = {
           details: [
             '선 자세에서 수압을 느껴보기',
             '손으로 코를 잡아보며 귀 압력 조절의 개념 이해하기',
-            '귀의 불편함과 압력 변화 알아보기',
+            '수심에 따른 안전한 이퀄라이징 방법 익히기',
+          ],
+        },
+      ],
+    },
+    {
+      step: 'STEP 04',
+      title: 'STEP 4',
+      subtitle: '바다에서 안전하게 즐기기',
+      english: 'OCEAN SAFETY',
+      summary:
+        '수영장에서 익힌 내용을 바탕으로 제주 바다와 해양생물, 해양환경을 이해하고 안전수칙을 익히는 단계입니다.',
+      image: '/kids-step4-1.jpg',
+      imageAlt: '강사와 어린이가 얕은 바다에서 로프를 함께 잡고 있는 모습',
+      images: [
+        { src: '/kids-step4-1.jpg', alt: '강사와 어린이가 얕은 바다에서 로프를 함께 잡고 있는 모습' },
+        { src: '/kids-step4-2.jpg', alt: '어린이가 로프를 잡고 강사와 함께 바다에 있는 모습' },
+      ],
+      goal: '바다와 해양생물을 존중하고, 안전수칙 안에서 얕은 바다를 즐기는 방법을 이해하기.',
+      note: '바다 활동은 모든 아이에게 같은 방식으로 진행하지 않습니다. 연령, 수영 능력, 수중 적응도와 당일 바다 상태를 먼저 확인한 뒤, 강사가 함께하는 얕은 바다에서만 개별적으로 진행합니다. 숨 참기나 깊이 도달을 목표로 하지 않습니다.',
+      items: [
+        {
+          title: '바다와 해양생물',
+          details: [
+            '제주 바다에서 보이는 물고기와 해양생물 살펴보기',
+            '생물과 자리를 만지지 않고 바라보기',
+            '강사와 함께 얕은 바다에서 관찰하기',
+          ],
+        },
+        {
+          title: '해양환경 이해',
+          details: [
+            '파도, 조류, 시야에 따라 바다 활동이 달라지는 이유 알기',
+            '산호와 바닷속 자리를 밟거나 꺾지 않기',
+            '가져온 물건은 다시 가져가기',
+          ],
+        },
+        {
+          title: '안전수칙',
+          details: [
+            '강사 곁을 벗어나지 않기',
+            '약속한 수신호에 맞추기',
+            '불편하거나 무서우면 바로 말하기',
+            '바다 상태가 좋지 않으면 수영장에서 이어서 진행하기',
           ],
         },
       ],
@@ -712,7 +777,7 @@ export const kidsFreediving = {
     {
       question: '부모도 함께 들어갈 수 있나요?',
       answer:
-        '키즈 클래스는 아이 단독으로 진행합니다. 만약 부모님도 함께 수업을 받고 싶으시면 패밀리 과정으로 참여할 수 있습니다.',
+        '키즈 클래스는 아이 단독으로 진행합니다. 만약 부모님도 함께 수업을 받고 싶으시면 1:2수업이나 패밀리 과정으로 참여할 수 있습니다.',
     },
     {
       question: '샤워는 어떻게 하나요?',

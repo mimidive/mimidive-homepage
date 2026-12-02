@@ -1,4 +1,5 @@
 import { IntroDiveLevelUpsell } from '@/components/marketing/IntroDiveLevelUpsell';
+import { CourseProgramsChrome } from '@/components/programs/CourseProgramsChrome';
 import { AdaptiveFreedivingDetail } from '@/components/programs/AdaptiveFreedivingDetail';
 import { KidsFreedivingDetail } from '@/components/programs/KidsFreedivingDetail';
 import { api } from '@/lib/api';
@@ -68,6 +69,17 @@ function TargetContent({ target }: { target: string }) {
 }
 
 export async function CoursePageView({ slug, fallbackTitle }: Props) {
+  const page = await renderCoursePage(slug, fallbackTitle);
+
+  return (
+    <>
+      <CourseProgramsChrome slug={slug} />
+      {page}
+    </>
+  );
+}
+
+async function renderCoursePage(slug: string, fallbackTitle?: string) {
   if (slug === 'kids-freediving') {
     return <KidsFreedivingDetail />;
   }

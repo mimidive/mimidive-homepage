@@ -10,17 +10,72 @@ datasource db {
 enum Role {
   ADMIN
   USER
+  STUDENT
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
+  id        Int             @id @default(autoincrement())
+  email     String          @unique
   password  String
-  role      Role     @default(USER)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  role      Role            @default(USER)
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+  student            StudentProfile?
+  consentSubmissions ConsentSubmission[]
 
   @@map("users")
+}
+
+model ConsentSubmission {
+  id                       Int                     @id @default(autoincrement())
+  userId                   Int                     @map("user_id")
+  signerName               String                  @map("signer_name")
+  signatureDataUrl         String                  @map("signature_data_url") @db.LongText
+  photoConsent             Boolean                 @default(false) @map("photo_consent")
+  healthNote               String?                 @map("health_note") @db.Text
+  isMinor                  Boolean                 @default(false) @map("is_minor")
+  guardianName             String?                 @map("guardian_name")
+  guardianPhone            String?                 @map("guardian_phone")
+  guardianRelation         String?                 @map("guardian_relation")
+  guardianSignatureDataUrl String?                 @map("guardian_signature_data_url") @db.LongText
+  version                  String
+  createdAt                DateTime                @default(now()) @map("created_at")
+  user                     User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items                    ConsentSubmissionItem[]
+
+  @@index([userId])
+  @@map("consent_submissions")
+}
+
+model ConsentSubmissionItem {
+  id           Int               @id @default(autoincrement())
+  submissionId Int               @map("submission_id")
+  code         String
+  title        String
+  required     Boolean
+  agreed       Boolean
+  body         String            @db.LongText
+  submission   ConsentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@map("consent_submission_items")
+}
+
+model StudentProfile {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @unique @map("user_id")
+  name       String
+  birthDate  DateTime? @map("birth_date") @db.Date
+  gender     String?
+  phone      String
+  region     String?
+  address    String?   @db.Text
+  footSizeMm Int?      @map("foot_size_mm")
+  topSize    String?   @map("top_size")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_profiles")
 }
 
 model Notice {
@@ -62,7 +117,11 @@ model SafetyWaiver {
   id               Int      @id @default(autoincrement())
   name             String
   phone            String
+  email            String   @default("")
   emergencyContact String   @map("emergency_contact")
+  course           String   @default("")
+  footSize         String   @default("") @map("foot_size")
+  topSize          String   @default("") @map("top_size")
   agreed           Boolean  @default(false)
   signatureDataUrl String   @map("signature_data_url") @db.LongText
   emailSent        Boolean  @default(false) @map("email_sent")

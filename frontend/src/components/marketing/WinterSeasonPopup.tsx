@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type AnimationEvent } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { CoverImage } from '@/components/ui/CoverImage';
@@ -8,6 +8,47 @@ import { getKakaoChatUrl } from '@/lib/kakao';
 import { oceanImages } from '@/lib/marketing-images';
 
 const STORAGE_KEY = 'mimidive.winterSeasonPopup.hiddenOn';
+const WINTER_TITLE_LINES = ['겨울에도,', '미미다이브'] as const;
+
+function clearBlur(event: AnimationEvent<HTMLSpanElement>) {
+  if (event.animationName !== 'winter-blur-in') return;
+  const letter = event.currentTarget;
+  letter.style.animation = 'none';
+  letter.style.filter = 'none';
+  letter.style.opacity = '1';
+  letter.style.willChange = 'auto';
+}
+
+function WinterBlurTitle({ id }: { id: string }) {
+  let glyph = 0;
+
+  return (
+    <h2
+      id={id}
+      aria-label="겨울에도, 미미다이브"
+      className="mt-1 font-serif text-[clamp(1.65rem,6.5vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-white [word-break:keep-all] sm:mt-2"
+    >
+      {WINTER_TITLE_LINES.map((line) => (
+        <span key={line} className="block">
+          {Array.from(line).map((char) => {
+            const delay = glyph * 30;
+            glyph += 1;
+            return (
+              <span
+                key={`${line}-${glyph}`}
+                className="winter-blur-in"
+                style={{ animationDelay: `${delay}ms` }}
+                onAnimationEnd={clearBlur}
+              >
+                {char}
+              </span>
+            );
+          })}
+        </span>
+      ))}
+    </h2>
+  );
+}
 
 const programs = [
   {
@@ -191,11 +232,7 @@ export function WinterSeasonPopup() {
             <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7EEF6] sm:mt-4 sm:text-xs sm:tracking-[0.28em]">
               Winter Season
             </p>
-            <h2 id={titleId} className="mt-1 font-serif text-[clamp(1.65rem,6.5vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-white [word-break:keep-all] sm:mt-2">
-              겨울에도,
-              <br />
-              미미다이브
-            </h2>
+            <WinterBlurTitle id={titleId} />
           </div>
         </div>
 

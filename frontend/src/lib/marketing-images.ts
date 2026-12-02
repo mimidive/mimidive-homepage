@@ -131,11 +131,6 @@ export const programSectionHero = {
 
 export const accommodationGallery = [
   {
-    image: '/programs-special-hero-10.png',
-    alt: '미미다이브 제주 숙소 라운지 공간',
-    objectPosition: 'center center',
-  },
-  {
     image: '/programs-special-hero-7.jpg',
     alt: '밤의 미미다이브 제주 교육센터·숙소 입구',
     objectPosition: 'center 30%',
@@ -165,4 +160,30 @@ export const accommodationGallery = [
     alt: '미미다이브 간판을 든 제주 프리다이빙 수강생',
     objectPosition: 'center 30%',
   },
+  {
+    image: '/stay-entrance-day.jpg',
+    alt: '낮의 미미다이브 교육센터 입구에서 간판과 함께한 수강생들',
+    objectPosition: 'center 45%',
+  },
+  {
+    image: '/stay-indoor-sign.jpg',
+    alt: '센터 안에서 미미다이브 간판과 함께한 수강생들',
+    objectPosition: 'center center',
+  },
+] as const;
+
+export const stayRoomSlides = [
+  { src: '/stay-slide-09.jpg', alt: '미미다이브 게스트하우스 외관' },
+  { src: '/stay-slide-07.jpg', alt: '의자가 놓인 센터 테라스' },
+  { src: '/stay-slide-02.jpg', alt: '나무 천장과 소파가 있는 거실' },
+  { src: '/stay-slide-03.jpg', alt: '냉장고와 선반이 있는 주방' },
+  { src: '/stay-slide-05.jpg', alt: '싱크대와 전자레인지가 있는 주방' },
+  { src: '/stay-slide-08.jpg', alt: '책과 식물이 있는 복도' },
+  { src: '/stay-slide-12.jpg', alt: '세면대와 변기가 있는 욕실' },
+  { src: '/stay-slide-01.jpg', alt: '노란 이불과 나무 침대가 있는 객실' },
+  { src: '/stay-slide-06.jpg', alt: '나무 침대 두 개가 있는 객실' },
+  { src: '/stay-slide-10.jpg', alt: '나무 문과 침대가 있는 객실' },
+  { src: '/stay-slide-11.jpg', alt: '창가 침대가 있는 객실' },
+  { src: '/stay-slide-13.jpg', alt: '침대 세 개가 있는 객실' },
+  { src: '/stay-slide-04.jpg', alt: '침대와 옷걸이가 있는 객실' },
 ] as const;

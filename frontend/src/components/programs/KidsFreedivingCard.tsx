@@ -1,7 +1,15 @@
 import Link from 'next/link';
 import { kidsFreediving } from '@/lib/content';
 
-export function KidsFreedivingCard() {
+export function KidsFreedivingCard({
+  headingId,
+  title,
+  subtitle,
+}: {
+  headingId: string;
+  title: string;
+  subtitle: string;
+}) {
   return (
     <Link
       href={kidsFreediving.href}
@@ -16,26 +24,30 @@ export function KidsFreedivingCard() {
         />
       </div>
 
-      <div className="flex items-center gap-4 px-5 py-5 md:gap-6 md:px-8 md:py-6">
-        <span className="hidden w-8 shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]/50 sm:block">
+      <div className="flex items-start gap-4 px-5 py-5 md:gap-6 md:px-8 md:py-6">
+        <span className="hidden w-8 shrink-0 pt-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#5F7C8A]/50 sm:block">
           01
         </span>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 md:gap-3">
-            <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-sky-700 sm:text-xs">
-              Kids
-            </span>
-            <h3 className="text-lg font-semibold tracking-[-0.03em] text-gray-900 [word-break:keep-all] md:text-2xl">
-              {kidsFreediving.title}
-            </h3>
-          </div>
+          <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-sky-700 sm:text-xs">
+            Kids
+          </span>
+          <h2
+            id={headingId}
+            className="mt-2 break-keep text-pretty text-[clamp(1.375rem,3.5vw,1.875rem)] font-semibold tracking-[-0.04em] text-[#1A1A1A] [word-break:keep-all]"
+          >
+            {title}
+          </h2>
+          <p className="mt-2 break-keep text-base leading-7 text-gray-600 [word-break:keep-all] md:leading-8">
+            {subtitle}
+          </p>
           <p className="mt-1.5 text-sm leading-6 text-gray-600 [word-break:keep-all] md:text-base md:leading-7">
             만 4세 이상 어린이를 위한 생존수영 프리다이빙 체험, 교육 프로그램
           </p>
         </div>
 
-        <span className="shrink-0 text-xs font-semibold text-gray-400 transition group-hover:text-[#5F7C8A] md:text-sm">
+        <span className="shrink-0 pt-1 text-xs font-semibold text-gray-400 transition group-hover:text-[#5F7C8A] md:text-sm">
           자세히 보기 →
         </span>
       </div>
