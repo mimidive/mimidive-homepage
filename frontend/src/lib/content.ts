@@ -819,6 +819,7 @@ export const kidsFreediving = {
     summary: string;
     image: string;
     imageAlt: string;
+    images?: readonly { src: string; alt: string }[];
     goal: string;
     note?: string;
     items: readonly { title: string; details: readonly string[] }[];
