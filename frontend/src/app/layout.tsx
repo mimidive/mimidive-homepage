@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingKakaoButton } from '@/components/layout/FloatingKakaoButton';
+import { NaverWcs } from '@/components/analytics/NaverWcs';
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-gray-900">
+        <NaverWcs />
         <Header />
         <main className="flex-1">{children}</main>
         <FloatingKakaoButton />

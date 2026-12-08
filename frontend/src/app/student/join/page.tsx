@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
+import { BirthDateField, FootSizeSelect, PhoneField, RegionSearchField, openAddressSearch } from '@/components/student/student-form-fields';
 
-const TOP_SIZES = ['', 'XS', 'S', 'M', 'L', 'XL', '기타'];
+const TOP_SIZES = ['', '80', '85', '90', '95', '100', '105', '110', '115'];
 
 export default function StudentJoinPage() {
   const router = useRouter();
@@ -65,7 +66,7 @@ export default function StudentJoinPage() {
           가입 후 본인 프로필만 확인할 수 있습니다. 수강 정보, 전자서약서, 로그북은 다음 단계에서 열립니다.
         </p>
         <Field label="이름" value={form.name} onChange={set('name')} required />
-        <Field label="생년월일" type="date" value={form.birthDate} onChange={set('birthDate')} />
+        <BirthDateField value={form.birthDate} onChange={set('birthDate')} />
         <label className="block text-sm text-[#123044]">
           성별
           <select
@@ -78,12 +79,21 @@ export default function StudentJoinPage() {
             <option value="남성">남성</option>
           </select>
         </label>
-        <Field label="휴대폰 번호" value={form.phone} onChange={set('phone')} required />
+        <PhoneField label="휴대폰 번호" value={form.phone} onChange={set('phone')} required />
         <Field label="이메일 (로그인 아이디)" type="email" value={form.email} onChange={set('email')} required />
         <Field label="비밀번호 (8자 이상)" type="password" value={form.password} onChange={set('password')} required />
-        <Field label="거주 지역" value={form.region} onChange={set('region')} />
+        <RegionSearchField
+          region={form.region}
+          onSearch={() => {
+            openAddressSearch(({ region, address }) => {
+              setForm((prev) => ({ ...prev, region, address: address || prev.address }));
+            }).catch((err: unknown) => {
+              setError(err instanceof Error ? err.message : '주소 검색을 불러오지 못했습니다.');
+            });
+          }}
+        />
         <Field label="주소" value={form.address} onChange={set('address')} />
-        <Field label="발 사이즈 (mm)" type="number" value={form.footSizeMm} onChange={set('footSizeMm')} />
+        <FootSizeSelect value={form.footSizeMm} onChange={set('footSizeMm')} />
         <label className="block text-sm text-[#123044]">
           상의 사이즈
           <select

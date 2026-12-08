@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { api, type StudentProfile } from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
 import { StudentMenu } from '@/components/student/StudentMenu';
+import { BirthDateField, FootSizeSelect, PhoneField, RegionSearchField, formatPhone, openAddressSearch } from '@/components/student/student-form-fields';
 
-const TOP_SIZES = ['', 'XS', 'S', 'M', 'L', 'XL', '기타'];
+const TOP_SIZES = ['', '80', '85', '90', '95', '100', '105', '110', '115'];
 
 export default function StudentCenterPage() {
   const token = useAuthStore((s) => s.token);
@@ -23,6 +24,21 @@ export default function StudentCenterPage() {
       .then(setProfile)
       .catch((err) => setError(err instanceof Error ? err.message : '프로필을 불러오지 못했습니다.'));
   }, [token, user]);
+
+  if (token && user?.role === 'ADMIN') {
+    return (
+      <main className="page-shell py-16">
+        <div className="content-card mx-auto max-w-lg space-y-4 p-6 sm:p-8">
+          <p className="text-xs tracking-[0.16em] text-[#5f7c8a]">STUDENT CENTER</p>
+          <h1 className="text-2xl font-medium text-[#123044]">관리자 계정</h1>
+          <p className="text-sm leading-6 text-[#123044]/70">
+            관리자로 로그인되어 있습니다. 관리 화면에서 신청과 서약서를 확인할 수 있습니다.
+          </p>
+          <Link href="/admin/dashboard" className="cta-button">관리 화면</Link>
+        </div>
+      </main>
+    );
+  }
 
   if (!token || user?.role !== 'STUDENT') {
     return (
@@ -116,7 +132,7 @@ function ProfileForm({
     name: profile.name,
     birthDate: profile.birthDate || '',
     gender: profile.gender || '',
-    phone: profile.phone,
+    phone: formatPhone(profile.phone),
     region: profile.region || '',
     address: profile.address || '',
     footSizeMm: profile.footSizeMm ? String(profile.footSizeMm) : '',
@@ -151,8 +167,8 @@ function ProfileForm({
   return (
     <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
       <Text label="이름" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
-      <Text label="생년월일" type="date" value={form.birthDate} onChange={(v) => setForm({ ...form, birthDate: v })} />
-      <Text label="휴대폰" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
+      <BirthDateField value={form.birthDate} onChange={(v) => setForm({ ...form, birthDate: v })} />
+      <PhoneField label="휴대폰" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} required />
       <label className="text-sm text-[#123044]">
         성별
         <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="mt-1 w-full rounded-xl border border-[#123044]/15 px-3 py-3">
@@ -161,9 +177,18 @@ function ProfileForm({
           <option value="남성">남성</option>
         </select>
       </label>
-      <Text label="거주 지역" value={form.region} onChange={(v) => setForm({ ...form, region: v })} />
+      <RegionSearchField
+        region={form.region}
+        onSearch={() => {
+          openAddressSearch(({ region, address }) => {
+            setForm((prev) => ({ ...prev, region, address: address || prev.address }));
+          }).catch((err: unknown) => {
+            setError(err instanceof Error ? err.message : '주소 검색을 불러오지 못했습니다.');
+          });
+        }}
+      />
       <Text label="주소" value={form.address} onChange={(v) => setForm({ ...form, address: v })} />
-      <Text label="발 사이즈 (mm)" type="number" value={form.footSizeMm} onChange={(v) => setForm({ ...form, footSizeMm: v })} />
+      <FootSizeSelect value={form.footSizeMm} onChange={(v) => setForm({ ...form, footSizeMm: v })} />
       <label className="text-sm text-[#123044]">
         상의 사이즈
         <select value={form.topSize} onChange={(e) => setForm({ ...form, topSize: e.target.value })} className="mt-1 w-full rounded-xl border border-[#123044]/15 px-3 py-3">

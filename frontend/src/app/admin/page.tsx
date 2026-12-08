@@ -57,8 +57,9 @@ function LoginForm() {
         )}
         <form onSubmit={handleLogin} className="mt-8 space-y-4">
           <input
-            type="email"
-            placeholder="이메일"
+            type="text"
+            autoComplete="username"
+            placeholder="아이디"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
