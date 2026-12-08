@@ -11,7 +11,7 @@ import {
   MinLength,
 } from 'class-validator';
 
-export const TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', '기타'] as const;
+export const TOP_SIZES = ['80', '85', '90', '95', '100', '105', '110', '115'] as const;
 
 export class RegisterStudentDto {
   @IsString()

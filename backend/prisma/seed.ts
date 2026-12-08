@@ -101,6 +101,17 @@ async function main() {
     },
   });
 
+  const centerAdminPassword = await bcrypt.hash('mimi', 10);
+  await prisma.user.upsert({
+    where: { email: 'mimi' },
+    update: { password: centerAdminPassword, role: 'ADMIN' },
+    create: {
+      email: 'mimi',
+      password: centerAdminPassword,
+      role: 'ADMIN',
+    },
+  });
+
   for (const course of courses) {
     await prisma.course.upsert({
       where: { slug: course.slug },
